@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clojureのマクロによるメタプログラミングで業務ルールのDSLを作る | 日本のテックニュース速報</title>
-    <meta name="description" content="要約 設備点検の条件式から、判定関数と、根拠を集めるための参照一覧を生成する DSL(ドメイン固有言語)を作ります。Clojure のマクロで式をデータとして読み取り、参照箇所を集めながら、実行するコードへ変換します。条件式を一度書けば、判定と根拠の収集に必要な定義がそろう仕組みです">
-    <meta name="keywords" content="AI">
+    <title>Kiroと Lambda MicroVMs で Software Factory を作る（準備編）：AWSへのデプロイ | 日本のテックニュース速報</title>
+    <meta name="description" content="こんにちは！ AWSでソリューションアーキテクトをしている齋藤 拓巳です。Kiro CLI のコントリビューターでもあります。 今回は、kirodotdev-labsで公開されたサンプル Kiro Factory Manual を実際に試してみました">
+    <meta name="keywords" content="AWS,EV">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Clojureのマクロによるメタプログラミングで業務ルールのDSLを作る">
-    <meta property="og:description" content="要約 設備点検の条件式から、判定関数と、根拠を集めるための参照一覧を生成する DSL(ドメイン固有言語)を作ります。Clojure のマクロで式をデータとして読み取り、参照箇所を集めながら、実行するコードへ変換します。条件式を一度書けば、判定と根拠の収集に必要な定義がそろう仕組みです">
+    <meta property="og:title" content="Kiroと Lambda MicroVMs で Software Factory を作る（準備編）：AWSへのデプロイ">
+    <meta property="og:description" content="こんにちは！ AWSでソリューションアーキテクトをしている齋藤 拓巳です。Kiro CLI のコントリビューターでもあります。 今回は、kirodotdev-labsで公開されたサンプル Kiro Factory Manual を実際に試してみました">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_5762.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Clojureのマクロによるメタプログラミングで業務ルールのDSLを作る">
-    <meta name="twitter:description" content="要約 設備点検の条件式から、判定関数と、根拠を集めるための参照一覧を生成する DSL(ドメイン固有言語)を作ります。Clojure のマクロで式をデータとして読み取り、参照箇所を集めながら、実行するコードへ変換します。条件式を一度書けば、判定と根拠の収集に必要な定義がそろう仕組みです">
+    <meta name="twitter:title" content="Kiroと Lambda MicroVMs で Software Factory を作る（準備編）：AWSへのデプロイ">
+    <meta name="twitter:description" content="こんにちは！ AWSでソリューションアーキテクトをしている齋藤 拓巳です。Kiro CLI のコントリビューターでもあります。 今回は、kirodotdev-labsで公開されたサンプル Kiro Factory Manual を実際に試してみました">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Clojureのマクロによるメタプログラミングで業務ルールのDSLを作る",
-        "description": "要約 設備点検の条件式から、判定関数と、根拠を集めるための参照一覧を生成する DSL(ドメイン固有言語)を作ります。Clojure のマクロで式をデータとして読み取り、参照箇所を集めながら、実行するコードへ変換します。条件式を一度書けば、判定と根拠の収集に必要な定義がそろう仕組みです",
+        "headline": "Kiroと Lambda MicroVMs で Software Factory を作る（準備編）：AWSへのデプロイ",
+        "description": "こんにちは！ AWSでソリューションアーキテクトをしている齋藤 拓巳です。Kiro CLI のコントリビューターでもあります。 今回は、kirodotdev-labsで公開されたサンプル Kiro Factory Manual を実際に試してみました",
         "author": {
             "@type": "Organization",
             "name": "Zennのトレンド"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-11-10T12:55:14",
-        "dateModified": "2026-11-12T12:16:00.208467",
+        "datePublished": "2026-11-29T01:20:16",
+        "dateModified": "2026-11-30T06:33:35.046271",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_5762.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_5762.html",
-        "articleSection": "プログラミング",
-        "keywords": ["AI"]
+        "articleSection": "AI・機械学習",
+        "keywords": ["AWS","EV"]
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "プログラミング",
-                "item": "https://toy1021.github.io/affiliate2/#category=プログラミング"
+                "name": "AI・機械学習",
+                "item": "https://toy1021.github.io/affiliate2/#category=AI・機械学習"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Clojureのマクロによるメタプログラミングで業務ルールのDSLを作る",
+                "name": "Kiroと Lambda MicroVMs で Software Factory を作る（準備編）：AWSへのデプロイ",
                 "item": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_5762.html"
             }
         ]
@@ -113,41 +113,37 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=プログラミング">プログラミング</a></li>
-                <li aria-current="page">Clojureのマクロによるメタプログラミングで業務ルールのDSLを作る</li>
+                <li><a href="../#category=AI・機械学習">AI・機械学習</a></li>
+                <li aria-current="page">Kiroと Lambda MicroVMs で Software Factory を作る（準備編）：...</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>Clojureのマクロによるメタプログラミングで業務ルールのDSLを作る</h1>
+                <h1>Kiroと Lambda MicroVMs で Software Factory を作る（準備編）：AWSへのデプロイ</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://zenn.dev/pksha/articles/b7e4c1a9d38f52" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
-                    <span class="category">カテゴリ: プログラミング</span>
-                    <time datetime="2026-11-10T12:55:14">
-                        公開: 2026-11-10T12:55:14
+                    <span class="source">出典: <a href="https://zenn.dev/aws_japan/articles/kiro-factory-manual-aws-setup" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
+                    <span class="category">カテゴリ: AI・機械学習</span>
+                    <time datetime="2026-11-29T01:20:16">
+                        公開: 2026-11-29T01:20:16
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約2分で読めます</span>
                 </div>
                 <div class="article-tags">
-                    <span class="tag">AI</span>
+                    <span class="tag">AWS</span>
+                    <span class="tag">EV</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    要約
-設備点検の条件式から、判定関数と、根拠を集めるための参照一覧を生成する DSL(ドメイン固有言語)を作ります。Clojure のマクロで式をデータとして読み取り、参照箇所を集めながら、実行するコードへ変換します。条件式を一度書けば、判定と根拠の収集に必要な定義がそろう仕組みです。
-完成したルールと生成コードを見たあと、Clojure の記法とマクロの実装を説明し、ルールの保守・拡張で省ける作業を確認します。Lisp を初めて読む方を想定しています。
-
- はじめに
-PKSHA Technology で AI Research &amp; Solution のソフトウェアエンジニア...
+                    こんにちは！ AWSでソリューションアーキテクトをしている齋藤 拓巳です。Kiro CLI のコントリビューターでもあります。 今回は、kirodotdev-labsで公開されたサンプル Kiro Factory Manual を実際に試してみました。タスクボードに置いたアイテムを、人が1ステップずつ指示しなくてもリリースまで進める Software Factory を構築するための一式です。 背景は、Kiroの開発チームが書いたブログ記事で説明されています。出発点は、エージェントがコードを書く速さに人のレビューが追いつかなくなったことです。エージェントに任せられる量を決めているのは人の...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://zenn.dev/pksha/articles/b7e4c1a9d38f52" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://zenn.dev/aws_japan/articles/kiro-factory-manual-aws-setup" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -160,20 +156,20 @@ PKSHA Technology で AI Research &amp; Solution のソフトウェアエンジ�
                     <h3>記事内容に関連する商品</h3>
                     <div class="affiliate-grid">
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=AWS&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AWS - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">プログラミング - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-title">AWS - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAWSに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E9%96%8B%E7%99%BA&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="開発 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=EV&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="EV - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">開発 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで開発に関連する商品をチェック</div>
+                                    <div class="product-title">EV - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでEVに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -193,23 +189,23 @@ PKSHA Technology で AI Research &amp; Solution のソフトウェアエンジ�
                 </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>プログラミング関連のおすすめ</h3>
+                    <h3>AI・機械学習関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=AI&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AI - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">プログラミング - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-title">AI - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAIに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="機械学習 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">技術書 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
+                                    <div class="product-title">機械学習 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで機械学習に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -224,16 +220,16 @@ PKSHA Technology で AI Research &amp; Solution のソフトウェアエンジ�
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Zennのトレンド_2647.html">
+                    <a href="気になる記になる_1689.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">AI ネイティブなデータ分析基盤を作った話（後編）</span>
+                        <span class="nav-title">Apple、｢iPhone Duo｣の画面ひび割れは本体交換ではなく修理で対応する方針に</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Qiita_-_人気の記事_6699.html">
+                    <a href="気になる記になる_7117.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">Fable 5.2でGTA 6 Osaka Cityを作ってみた</span>
+                        <span class="nav-title">【セール】SatechiのApple製品向けアクセサリなどが最大60％オフに</span>
                     </a>
                 </div>
             </div>
@@ -246,53 +242,53 @@ PKSHA Technology で AI Research &amp; Solution のソフトウェアエンジ�
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_3946.html">
-                        <h3>VS Code の Local harness は2027年2月に削除：Copilot harness へ移行する手順と...</h3>
+                    <a href="ASCII_jp__トップ_7275.html">
+                        <h3>海外旅行にコレ欲しい！ 13言語のリアルタイム翻訳ができる、わずか44gのAIスマートグラス</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Qiita - 人気の記事</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">はじめに こんにちは！VSCode/GitHubオタクのMicrosoft Student Ambassador/GitHub Copilot User Group Japan運営のロホマン シャヒン...</p>
+                        <p class="related-summary">MEIZUのスマートグラス「StarV Air2」は、13言語のリアルタイム翻訳やナビゲーション、原稿表示、音楽再生、通話などに対応。約44gの軽量ボディーに多彩な機能を詰め込んだ、近未来感あふれるガ...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_8396.html">
-                        <h3>PRの脆弱性をAIが直す「CodeMender」を見て、新卒が基礎を学ぶ理由を考えた</h3>
+                    <a href="ASCII_jp__トップ_3852.html">
+                        <h3>AIによる暗号解読のうわさ広がる　著名研究者21人が集結、元デジタル相も危機感</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Qiita - 人気の記事</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">はじめに 2026年11月、Google Cloudのブログで、CodeMenderをGitHubのプルリクエスト（PR）に組み込む構成が紹介されました。CodeMenderは、コードの脆弱性を見つけ...</p>
+                        <p class="related-summary">AIが現在の暗号技術を脅かす可能性を巡り、研究者や政府関係者の間で懸念が広がっている。.</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Publickey_3930.html">
-                        <h3>ITエンジニアが選ぶ「ITエンジニア本大賞2027」投票スタート</h3>
+                    <a href="ASCII_jp__トップ_6950.html">
+                        <h3>【資料を無料公開】「業務マニュアル作成 AIプロンプト集 50」を公開。メモ・録音・画面のスクリーンショットから、手順書...</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Publickey</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">翔泳社が毎年開催している「ITエンジニア本大賞」の今年の投票が開始されました。 「ITエンジニア本大賞2027」投票がスタート！ https://t. co/9elKdpCcVS 今年読んでよかったお...</p>
+                        <p class="related-summary">【資料を無料公開】「業務マニュアル作成 AIプロンプト集 50」を公開。メモ・録音・画面のスクリーンショットから、手順書・FAQ・引き継ぎ書の下書きを作る50本をまとめました.</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_9447.html">
-                        <h3>Q Developer 改め AWS assistantに、共用アカウントの「お金の犯人」を聞いてみた</h3>
+                    <a href="ASCII_jp__トップ_1130.html">
+                        <h3>Normantics、いつものAIによる自律的な法律調査と思考を支援する検索基盤「法レンズ」を提供開始</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Qiita - 人気の記事</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">はじめに 2026年11月5日、マネジメントコンソールに入っていたAmazon Q Developerが「AWS assistant」という名前に変わりました。 Q Developerという名前は、前...</p>
+                        <p class="related-summary">Normantics、いつものAIによる自律的な法律調査と思考を支援する検索基盤「法レンズ」を提供開始.</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Zennのトレンド_1109.html">
-                        <h3>OpenCodeを拡張して、複数の担当と定期実行をひとつのチャットにまとめる「いちょまる」を作った</h3>
+                    <a href="ASCII_jp__トップ_4551.html">
+                        <h3>ハジメバ M&amp;AソーシングAI、意向表明前の案件リスクをAIが判定する「DD機能」を提供開始</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Zennのトレンド</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">はじめに 背景と構想 AIに調査や資料作成を依頼していると、用途ごとに会話が増えていきます。その結果、「どの会話に依頼したか」「どこまで進んだか」「次の依頼をどこへ送るか」を、利用者が会話を行き来しな...</p>
+                        <p class="related-summary">ハジメバ M&amp;AソーシングAI、意向表明前の案件リスクをAIが判定する「DD機能」を提供開始.</p>
                     </a>
                 </article>
             </div>

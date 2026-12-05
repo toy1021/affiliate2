@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>巨大 SQL を実行したら DB 負荷が高まったエンジニアの備忘録 | 日本のテックニュース速報</title>
-    <meta name="description" content="3行まとめ OR 条件を数万個並べた SQL は、実行に入る前の planning だけで、条件の数に比例したメモリと、二乗で増える時間を使う このメモリは work_mem の対象外で、上げても下げても変わらない。最新のテクノロジー情報をお届けします。">
-    <meta name="keywords" content="テクノロジー,ニュース,IT">
+    <title>Skill / MCP と計測でたわむれる | 日本のテックニュース速報</title>
+    <meta name="description" content="8-flash による実測結果に基づきます。LLM の特性上、実行ごとに数値が揺らぐ点をご了承ください。 Google Cloud Japan の RyuSA です💪 本記事は Google Cloud Japan Advent Calendar 2026 の 5 日目の記事です">
+    <meta name="keywords" content="AI,LLM,本">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="巨大 SQL を実行したら DB 負荷が高まったエンジニアの備忘録">
-    <meta property="og:description" content="3行まとめ OR 条件を数万個並べた SQL は、実行に入る前の planning だけで、条件の数に比例したメモリと、二乗で増える時間を使う このメモリは work_mem の対象外で、上げても下げても変わらない。最新のテクノロジー情報をお届けします。">
+    <meta property="og:title" content="Skill / MCP と計測でたわむれる">
+    <meta property="og:description" content="8-flash による実測結果に基づきます。LLM の特性上、実行ごとに数値が揺らぐ点をご了承ください。 Google Cloud Japan の RyuSA です💪 本記事は Google Cloud Japan Advent Calendar 2026 の 5 日目の記事です">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_4376.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="巨大 SQL を実行したら DB 負荷が高まったエンジニアの備忘録">
-    <meta name="twitter:description" content="3行まとめ OR 条件を数万個並べた SQL は、実行に入る前の planning だけで、条件の数に比例したメモリと、二乗で増える時間を使う このメモリは work_mem の対象外で、上げても下げても変わらない。最新のテクノロジー情報をお届けします。">
+    <meta name="twitter:title" content="Skill / MCP と計測でたわむれる">
+    <meta name="twitter:description" content="8-flash による実測結果に基づきます。LLM の特性上、実行ごとに数値が揺らぐ点をご了承ください。 Google Cloud Japan の RyuSA です💪 本記事は Google Cloud Japan Advent Calendar 2026 の 5 日目の記事です">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "巨大 SQL を実行したら DB 負荷が高まったエンジニアの備忘録",
-        "description": "3行まとめ OR 条件を数万個並べた SQL は、実行に入る前の planning だけで、条件の数に比例したメモリと、二乗で増える時間を使う このメモリは work_mem の対象外で、上げても下げても変わらない。最新のテクノロジー情報をお届けします。",
+        "headline": "Skill / MCP と計測でたわむれる",
+        "description": "8-flash による実測結果に基づきます。LLM の特性上、実行ごとに数値が揺らぐ点をご了承ください。 Google Cloud Japan の RyuSA です💪 本記事は Google Cloud Japan Advent Calendar 2026 の 5 日目の記事です",
         "author": {
             "@type": "Organization",
             "name": "Zennのトレンド"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-10-07T00:30:37",
-        "dateModified": "2026-10-10T17:19:12.265160",
+        "datePublished": "2026-12-05T01:00:16",
+        "dateModified": "2026-12-05T13:00:11.720627",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_4376.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_4376.html",
-        "articleSection": "プログラミング",
-        "keywords": []
+        "articleSection": "AI・機械学習",
+        "keywords": ["AI","LLM","本"]
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "プログラミング",
-                "item": "https://toy1021.github.io/affiliate2/#category=プログラミング"
+                "name": "AI・機械学習",
+                "item": "https://toy1021.github.io/affiliate2/#category=AI・機械学習"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "巨大 SQL を実行したら DB 負荷が高まったエンジニアの備忘録",
+                "name": "Skill / MCP と計測でたわむれる",
                 "item": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_4376.html"
             }
         ]
@@ -113,43 +113,38 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=プログラミング">プログラミング</a></li>
-                <li aria-current="page">巨大 SQL を実行したら DB 負荷が高まったエンジニアの備忘録</li>
+                <li><a href="../#category=AI・機械学習">AI・機械学習</a></li>
+                <li aria-current="page">Skill / MCP と計測でたわむれる</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>巨大 SQL を実行したら DB 負荷が高まったエンジニアの備忘録</h1>
+                <h1>Skill / MCP と計測でたわむれる</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://zenn.dev/ryoya_cre8tor/articles/0cdc8623498f11" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
-                    <span class="category">カテゴリ: プログラミング</span>
-                    <time datetime="2026-10-07T00:30:37">
-                        公開: 2026-10-07T00:30:37
+                    <span class="source">出典: <a href="https://zenn.dev/google_cloud_jp/articles/8a7c677525092b" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
+                    <span class="category">カテゴリ: AI・機械学習</span>
+                    <time datetime="2026-12-05T01:00:16">
+                        公開: 2026-12-05T01:00:16
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約2分で読めます</span>
+                </div>
+                <div class="article-tags">
+                    <span class="tag">AI</span>
+                    <span class="tag">LLM</span>
+                    <span class="tag">本</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    3行まとめ
-
-OR 条件を数万個並べた SQL は、実行に入る前の planning だけで、条件の数に比例したメモリと、二乗で増える時間を使う
-このメモリは work_mem の対象外で、上げても下げても変わらない。planner のメモリに上限をかける設定は見つからず、確実なのは SQL の形を変えること
-配列を渡す ANY にすると planner から見た条件の数が減り、件数が増えても SQL の形が変わらない
-
-
-
- 巨大 SQL は実行される前に DB を重くする
-ソフトウェアエンジニアの福土（@ryoya_cre8or）です。
-OR 条件を数万個並べた SQL は、実行...
+                    本記事は 2026 年 12 月現在 の仕様および google-adk v2.15.1 mcp v2.3.0 Gemini Enterprise Agent Platform（以降 Agent Platform）上の gemini-3.8-flash による実測結果に基づきます。LLM の特性上、実行ごとに数値が揺らぐ点をご了承ください。 Google Cloud Japan の RyuSA です💪 本記事は Google Cloud Japan Advent Calendar 2026 の 5 日目の記事です。 AI エージェント開発において、Agent Skills と Model...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://zenn.dev/ryoya_cre8tor/articles/0cdc8623498f11" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://zenn.dev/google_cloud_jp/articles/8a7c677525092b" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -162,20 +157,30 @@ OR 条件を数万個並べた SQL は、実行...
                     <h3>記事内容に関連する商品</h3>
                     <div class="affiliate-grid">
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=AI&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AI - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">プログラミング - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-title">AI - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAIに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=LLM&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="LLM - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">技術書 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
+                                    <div class="product-title">LLM - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでLLMに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%9C%AC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="本 - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">本 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで本に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -185,23 +190,23 @@ OR 条件を数万個並べた SQL は、実行...
                 </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>プログラミング関連のおすすめ</h3>
+                    <h3>AI・機械学習関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=AI&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AI - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">プログラミング - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-title">AI - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAIに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="機械学習 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">技術書 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
+                                    <div class="product-title">機械学習 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで機械学習に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -216,16 +221,16 @@ OR 条件を数万個並べた SQL は、実行...
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Publickey_5919.html">
+                    <a href="Qiita_-_人気の記事_5376.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">マイクロソフト、VS CodeにAIモデルのオーケストレーションで高品質低コストなAIを実現する「H...</span>
+                        <span class="nav-title">生成AIパスポートの取り方</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Zennのトレンド_8707.html">
+                    <a href="気になる記になる_8620.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">レビューの口伝を40ルールに棚卸ししてAIレビューに載せた</span>
+                        <span class="nav-title">【Kindle本セール】人気作も含むほぼ全タイトルが対象?! 集英社のマンガがクーポン利用で半額に—...</span>
                     </a>
                 </div>
             </div>
@@ -238,53 +243,52 @@ OR 条件を数万個並べた SQL は、実行...
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="Zennのトレンド_516.html">
-                        <h3>「マニピュレータ動的制御のための新しいフィードバック制御」竹垣，有本</h3>
+                    <a href="Yahoo_ニュース・トピックス_-_IT_3341.html">
+                        <h3>歌声のAI模倣検出 YouTube新技術</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Zennのトレンド</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">Yahoo!ニュース・トピックス - IT</span>
                         </div>
-                        <p class="related-summary">導入 マニピュレータは非線形で複雑なダイナミクスを持っている．非線形項を補償して制御を簡単にする方法[1-3]（訳注※いわゆる厳密な線形化）が開発されてきたが，これらは計算が複雑でマイコンに実装するの...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_8724.html">
-                        <h3>なぜ最新のIoT家電は2.4GHzが主流なのか？Wi-Fi周波数の選定理由と技術的背景</h3>
+                    <a href="Qiita_-_人気の記事_5376.html">
+                        <h3>生成AIパスポートの取り方</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
+                            <span class="category">AI・機械学習</span>
                             <span class="source">Qiita - 人気の記事</span>
                         </div>
-                        <p class="related-summary">はじめに こんにちは。今年の4月から株式会社Shizen ConnectでShizenboxというIoTデバイスの開発に携わっているエンジニアです。まだまだITやネットワークの知識は勉強中なのですが、...</p>
+                        <p class="related-summary">この記事は SEIYU&amp;TRIAL Advent Calendar 2026 の 5 日目の記事です。 前日は@Plathさんの『心理学でプロジェクトチームを考える』という記事でした。 「テストは全部...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Publickey_6963.html">
-                        <h3>FDE（フォワードデプロイドエンジニアリング）によって開発されたAIエージェントの7割は使われず、FDEの名前で単なるコ...</h3>
+                    <a href="Zennのトレンド_1613.html">
+                        <h3>Claude Code のサブスクリプションで e2e を動かす</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Publickey</span>
-                        </div>
-                        <p class="related-summary">米調査会社のガートナーは、ベンダーのFDE（フォワードデプロイドエンジニアあるいはフォワードデプロイドエンジニアリング）によって開発されたAIエージェントの70％が2028年までに企業に使われずに放棄...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="Zennのトレンド_6719.html">
-                        <h3>マーケティングエンジニア入門</h3>
-                        <div class="related-meta">
-                            <span class="category">プログラミング</span>
+                            <span class="category">AI・機械学習</span>
                             <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">com/kevin-namba/marketing-engineer-handson-claude-plugin で公開しています。 AI を活用したいマーケターの方も、マーケティングを勉強したエンジ...</p>
+                        <p class="related-summary">この記事は e2e Advent Calendar の5日目です。 こんにちは！みんなテストしてますか！ 先日ご紹介した AIエージェント時代のE2E自動テストフレームワーク &#34;e2e&#34; ですが、動か...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Publickey_5732.html">
-                        <h3>世界中のソフトウェア開発者の実態を調べた「State of Devs 2026」公開。何歳？ 年収は？ モニタは何枚？ ...</h3>
+                    <a href="Zennのトレンド_4374.html">
+                        <h3>コーディングエージェントのハーネスは自作せよ（このように）</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Publickey</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">IT関連の各種調査を行っているプロジェクトDevographicsは、世界中のソフトウェア開発者の実態などをアンケートで調査した「State of Devs 2026」の結果を公開しました。 ここでは...</p>
+                        <p class="related-summary">ナウキャストCTOの隅田です。 コーディングエージェント周りで面白いトピックが社内にたくさんあり、何とか時間を確保して発信していかねばと思っています。いいね&amp;ブクマしてもらえると私が発信に時間を使う理...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Zennのトレンド_8614.html">
+                        <h3>今、Storybookのコードレビューでやっていること</h3>
+                        <div class="related-meta">
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">Zennのトレンド</span>
+                        </div>
+                        <p class="related-summary">私たちのチームでは、UI コンポーネントの Story を Storybook に追加していく作業を進めています。PR の数が増えてくると、レビューのやり方も考える必要が出てきました。 今は、コードと...</p>
                     </a>
                 </article>
             </div>

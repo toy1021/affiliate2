@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>【Hack The Box】Writeup: MonitorsFour | 日本のテックニュース速報</title>
-    <meta name="description" content="はじめに この記事は、Hack The Box の MonitorsFour を攻略した際の手順を、再現しやすい形で整理したものです。 大まかな流れは以下です。 ポートスキャンとWeb列挙 APIの情報漏えいからユーザー情報とハッシュを取得 平文パスワードを復元して.">
-    <meta name="keywords" content="テクノロジー,ニュース,IT">
+    <title>仕様駆動開発の抜け穴だったデザインを、「デザインハーネス」で埋める | 日本のテックニュース速報</title>
+    <meta name="description" content="はじめに 私は普段 UI/UX デザイナーとして働いています。最近は仕様駆動開発で、企画から実装までを AI と進めることが増えました。ただ、回していて気づいたのは、デザインの工程だけがどこにもないことでした。この記事は、その穴を「デザインハーネス」という考え方とスキルで.">
+    <meta name="keywords" content="AI">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="【Hack The Box】Writeup: MonitorsFour">
-    <meta property="og:description" content="はじめに この記事は、Hack The Box の MonitorsFour を攻略した際の手順を、再現しやすい形で整理したものです。 大まかな流れは以下です。 ポートスキャンとWeb列挙 APIの情報漏えいからユーザー情報とハッシュを取得 平文パスワードを復元して.">
+    <meta property="og:title" content="仕様駆動開発の抜け穴だったデザインを、「デザインハーネス」で埋める">
+    <meta property="og:description" content="はじめに 私は普段 UI/UX デザイナーとして働いています。最近は仕様駆動開発で、企画から実装までを AI と進めることが増えました。ただ、回していて気づいたのは、デザインの工程だけがどこにもないことでした。この記事は、その穴を「デザインハーネス」という考え方とスキルで.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_5204.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="【Hack The Box】Writeup: MonitorsFour">
-    <meta name="twitter:description" content="はじめに この記事は、Hack The Box の MonitorsFour を攻略した際の手順を、再現しやすい形で整理したものです。 大まかな流れは以下です。 ポートスキャンとWeb列挙 APIの情報漏えいからユーザー情報とハッシュを取得 平文パスワードを復元して.">
+    <meta name="twitter:title" content="仕様駆動開発の抜け穴だったデザインを、「デザインハーネス」で埋める">
+    <meta name="twitter:description" content="はじめに 私は普段 UI/UX デザイナーとして働いています。最近は仕様駆動開発で、企画から実装までを AI と進めることが増えました。ただ、回していて気づいたのは、デザインの工程だけがどこにもないことでした。この記事は、その穴を「デザインハーネス」という考え方とスキルで.">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "【Hack The Box】Writeup: MonitorsFour",
-        "description": "はじめに この記事は、Hack The Box の MonitorsFour を攻略した際の手順を、再現しやすい形で整理したものです。 大まかな流れは以下です。 ポートスキャンとWeb列挙 APIの情報漏えいからユーザー情報とハッシュを取得 平文パスワードを復元して.",
+        "headline": "仕様駆動開発の抜け穴だったデザインを、「デザインハーネス」で埋める",
+        "description": "はじめに 私は普段 UI/UX デザイナーとして働いています。最近は仕様駆動開発で、企画から実装までを AI と進めることが増えました。ただ、回していて気づいたのは、デザインの工程だけがどこにもないことでした。この記事は、その穴を「デザインハーネス」という考え方とスキルで.",
         "author": {
             "@type": "Organization",
             "name": "Qiita - 人気の記事"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-10-17T02:46:08",
-        "dateModified": "2026-10-18T13:49:12.986713",
+        "datePublished": "2026-12-04T22:08:43",
+        "dateModified": "2026-12-07T03:02:23.683809",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_5204.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_5204.html",
-        "articleSection": "セキュリティ",
-        "keywords": []
+        "articleSection": "プログラミング",
+        "keywords": ["AI"]
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "セキュリティ",
-                "item": "https://toy1021.github.io/affiliate2/#category=セキュリティ"
+                "name": "プログラミング",
+                "item": "https://toy1021.github.io/affiliate2/#category=プログラミング"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "【Hack The Box】Writeup: MonitorsFour",
+                "name": "仕様駆動開発の抜け穴だったデザインを、「デザインハーネス」で埋める",
                 "item": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_5204.html"
             }
         ]
@@ -113,22 +113,25 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=セキュリティ">セキュリティ</a></li>
-                <li aria-current="page">【Hack The Box】Writeup: MonitorsFour</li>
+                <li><a href="../#category=プログラミング">プログラミング</a></li>
+                <li aria-current="page">仕様駆動開発の抜け穴だったデザインを、「デザインハーネス」で埋める</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>【Hack The Box】Writeup: MonitorsFour</h1>
+                <h1>仕様駆動開発の抜け穴だったデザインを、「デザインハーネス」で埋める</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://qiita.com/utah_T/items/d4ba7014fe798f1a81cb?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
-                    <span class="category">カテゴリ: セキュリティ</span>
-                    <time datetime="2026-10-17T02:46:08">
-                        公開: 2026-10-17T02:46:08
+                    <span class="source">出典: <a href="https://qiita.com/arrra/items/7427185a60e23b3e7ea6?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
+                    <span class="category">カテゴリ: プログラミング</span>
+                    <time datetime="2026-12-04T22:08:43">
+                        公開: 2026-12-04T22:08:43
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約1分で読めます</span>
+                </div>
+                <div class="article-tags">
+                    <span class="tag">AI</span>
                 </div>
             </header>
 
@@ -136,16 +139,11 @@
                 
                 <div class="article-body">
                     はじめに
-この記事は、Hack The Box の MonitorsFour を攻略した際の手順を、再現しやすい形で整理したものです。
-大まかな流れは以下です。
-
-ポートスキャンとWeb列挙
-APIの情報漏えいからユーザー情報とハッシュを取得
-平文パスワードを復元して ...
+私は普段 UI/UX デザイナーとして働いています。最近は仕様駆動開発で、企画から実装までを AI と進めることが増えました。ただ、回していて気づいたのは、デザインの工程だけがどこにもないことでした。この記事は、その穴を「デザインハーネス」という考え方とスキルで...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://qiita.com/utah_T/items/d4ba7014fe798f1a81cb?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://qiita.com/arrra/items/7427185a60e23b3e7ea6?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -154,25 +152,60 @@ APIの情報漏えいからユーザー情報とハッシュを取得
             <aside class="related-products">
                 <h2>🛒 この記事に関連するおすすめ商品</h2>
                 
+                <div class="affiliate-section">
+                    <h3>記事内容に関連する商品</h3>
+                    <div class="affiliate-grid">
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">プログラミング - Amazon検索結果</div>
+                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=%E9%96%8B%E7%99%BA&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="開発 - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">開発 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで開発に関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=AI&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AI - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">AI - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAIに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>セキュリティ関連のおすすめ</h3>
+                    <h3>プログラミング関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="テクノロジー - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">テクノロジー - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでテクノロジーに関連する商品をチェック</div>
+                                    <div class="product-title">プログラミング - Amazon検索結果</div>
+                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="ガジェット - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">ガジェット - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでガジェットに関連する商品をチェック</div>
+                                    <div class="product-title">技術書 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -187,16 +220,16 @@ APIの情報漏えいからユーザー情報とハッシュを取得
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Qiita_-_人気の記事_6746.html">
+                    <a href="気になる記になる_4220.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">Claude Code でメモアプリを作って Microsoft Store に公開するまでにやった...</span>
+                        <span class="nav-title">Threads、投稿の自動翻訳機能をテスト中——ただ、オプション化を求める声多数</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Qiita_-_人気の記事_8551.html">
+                    <a href="Qiita_-_人気の記事_436.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">画像アップロードAPIのセキュリティ対策を、実装レベルで振り返る</span>
+                        <span class="nav-title">自由参加の社内勉強会で「Git・CI/CD・MCPがわからない」壁をどう越えたか 〜ハードルを下げる...</span>
                     </a>
                 </div>
             </div>
@@ -209,53 +242,53 @@ APIの情報漏えいからユーザー情報とハッシュを取得
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_4593.html">
-                        <h3>注文管理システムから学ぶセキュリティ対策「アクセス制御編」</h3>
+                    <a href="Publickey_9181.html">
+                        <h3>Next.js 16.5でGo言語によるWebアプリケーション開発が可能に。AI時代にはJS/TSの開発生産性だけでなく...</h3>
                         <div class="related-meta">
-                            <span class="category">セキュリティ</span>
-                            <span class="source">Qiita - 人気の記事</span>
-                        </div>
-                        <p class="related-summary">はじめに 先日セキュリティの勉強会に参加しました。個人でもセキュリティに関する書籍を読んでいたものの、そこから学んだ知識を実務に活かすことの難しさを感じていました。システムの脆弱性に関する知識は増えた...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="Publickey_1473.html">
-                        <h3>Linuxカーネルの深刻な脆弱性「PwnEscape」（CVE-2026-99999）、ゲストの仮想マシンからホスト側L...</h3>
-                        <div class="related-meta">
-                            <span class="category">セキュリティ</span>
+                            <span class="category">プログラミング</span>
                             <span class="source">Publickey</span>
                         </div>
-                        <p class="related-summary">悪意のある攻撃者がLinuxの仮想マシンを不正に操作することで、仮想マシンの境界を抜けてホスト側のLinux OSで不正なコードを実行できる可能性がある脆弱性「PwnEscape」（CVE-2026-...</p>
+                        <p class="related-summary">Vercelは同社が開発するWebアプリケーションフレームワークの最新版となる「Next. jsは、ReactをベースとしたオープンソースのWebアプリケーションフレームワークです。ルーティング.</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_8551.html">
-                        <h3>画像アップロードAPIのセキュリティ対策を、実装レベルで振り返る</h3>
+                    <a href="Qiita_-_人気の記事_3474.html">
+                        <h3>【期限あり】年末年始までに確認したい GitHub の変更 12 件：pull_request_target・code ...</h3>
                         <div class="related-meta">
-                            <span class="category">セキュリティ</span>
+                            <span class="category">プログラミング</span>
                             <span class="source">Qiita - 人気の記事</span>
                         </div>
-                        <p class="related-summary">アップロードされた画像を受け取るAPIで、最低限入れておきたい入口の対策をチェックリストにしました。各項目は「何を確かめるか、どの攻撃を想定するか、コード、失敗時に返すステータス」の順で書いています。...</p>
+                        <p class="related-summary">はじめに こんにちは！一人アドカレ６日目のロホマン シャヒンです！ この記事は、VS Code × GitHub Copilot × GitHub の DevOps Tips・最新アップデート検証 A...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_4168.html">
-                        <h3>CVE-2026-99999（PwnEscape）を読み解く──「KVMの脆弱性」ではなく、Linuxネットワークスタッ...</h3>
+                    <a href="Zennのトレンド_9256.html">
+                        <h3>「設計書って何を書いたらいいの？」と思ったときに読む本で考えたこと</h3>
                         <div class="related-meta">
-                            <span class="category">セキュリティ</span>
-                            <span class="source">Qiita - 人気の記事</span>
-                        </div>
-                        <p class="related-summary">工程 担当 課題提示・取捨選択・内容チェック 筆者 原案作成・編成 Claude Fable 5. 1 事実検証（検証メモ） GPT-6 Astra 一次資料照合・最終稿 Claude Fable 5...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="Zennのトレンド_5750.html">
-                        <h3>【セキュリティ】お客さんからの「うちは大丈夫？」に答えるため、IPAの点検項目をレガシーPHPのECサイトで上から順にや...</h3>
-                        <div class="related-meta">
-                            <span class="category">セキュリティ</span>
+                            <span class="category">プログラミング</span>
                             <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">連日の情報漏洩により、世間は何かと騒がしいですね。 やっぱりみなさん心配なようで、お仕事をしていると「うちは大丈夫なのか」とお問い合わせがやみません。 「これ、どういうつくりになってるんだっけ？ 外部...</p>
+                        <p class="related-summary">オンラインではちょくちょく技術同人誌を購入していたのですが 今回初めてオフライン参加をして最近考えていた部分と重なる本を見つけたので目次をみて購入しました。今回はその内容について少しまとめたいと思いま...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Qiita_-_人気の記事_2556.html">
+                        <h3>【15選】こんなGitはやだ、引き継ぎで出会ったら白目をむくやつ</h3>
+                        <div class="related-meta">
+                            <span class="category">プログラミング</span>
+                            <span class="source">Qiita - 人気の記事</span>
+                        </div>
+                        <p class="related-summary">Gitは開発者の味方のはずだった。……はずだったのだが、引き継ぎ現場に放り込まれると怪異になる。 「前任者がいなくなった」「ドキュメントがない」「でも本番は動いている」――そんな状況で出会う、思わず胃...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Zennのトレンド_2592.html">
+                        <h3>Functional Vertical Slice Architecture というフロントエンドアーキテクチャのすすめ</h3>
+                        <div class="related-meta">
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
+                        </div>
+                        <p class="related-summary">Reactをはじめとする現代のWebフロントエンドでは、宣言的なUI、状態管理の抽象化、サーバーサイドレンダリング、非同期処理の宣言的な制御など、アプリケーション開発者が直接記述する命令的な処理を減ら...</p>
                     </a>
                 </article>
             </div>

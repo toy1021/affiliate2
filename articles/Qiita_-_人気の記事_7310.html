@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>HuggingFace Space のデモをローカルに移行してみた。コード改修はたった1行だった | 日本のテックニュース速報</title>
-    <meta name="description" content="初めに 最近、HuggingFace Space で公開されているデモを触る機会がかなり増えました。ブラウザで試せるのは便利なのですが、ZeroGPU の割り当て待ちや GPU 時間制限（数十秒〜数分）があり、本格的に検証しようとすると正直しんどいです。 そこで今回は、.">
-    <meta name="keywords" content="本">
+    <title>API のバージョン管理を日付ヘッダーとバージョンゲートで設計する | 日本のテックニュース速報</title>
+    <meta name="description" content="API 設計ガイド のシリーズと同じプロジェクトで、API のバージョン管理の方式を決めて実装した。 問題 公開した後でも、設計の変更で API を破壊的に変えなければならないことがある。大きな作り直しに限らず、フィールド名の誤りを直すような小さな修正でも同じである。 {.">
+    <meta name="keywords" content="テクノロジー,ニュース,IT">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="HuggingFace Space のデモをローカルに移行してみた。コード改修はたった1行だった">
-    <meta property="og:description" content="初めに 最近、HuggingFace Space で公開されているデモを触る機会がかなり増えました。ブラウザで試せるのは便利なのですが、ZeroGPU の割り当て待ちや GPU 時間制限（数十秒〜数分）があり、本格的に検証しようとすると正直しんどいです。 そこで今回は、.">
+    <meta property="og:title" content="API のバージョン管理を日付ヘッダーとバージョンゲートで設計する">
+    <meta property="og:description" content="API 設計ガイド のシリーズと同じプロジェクトで、API のバージョン管理の方式を決めて実装した。 問題 公開した後でも、設計の変更で API を破壊的に変えなければならないことがある。大きな作り直しに限らず、フィールド名の誤りを直すような小さな修正でも同じである。 {.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_7310.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="HuggingFace Space のデモをローカルに移行してみた。コード改修はたった1行だった">
-    <meta name="twitter:description" content="初めに 最近、HuggingFace Space で公開されているデモを触る機会がかなり増えました。ブラウザで試せるのは便利なのですが、ZeroGPU の割り当て待ちや GPU 時間制限（数十秒〜数分）があり、本格的に検証しようとすると正直しんどいです。 そこで今回は、.">
+    <meta name="twitter:title" content="API のバージョン管理を日付ヘッダーとバージョンゲートで設計する">
+    <meta name="twitter:description" content="API 設計ガイド のシリーズと同じプロジェクトで、API のバージョン管理の方式を決めて実装した。 問題 公開した後でも、設計の変更で API を破壊的に変えなければならないことがある。大きな作り直しに限らず、フィールド名の誤りを直すような小さな修正でも同じである。 {.">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "HuggingFace Space のデモをローカルに移行してみた。コード改修はたった1行だった",
-        "description": "初めに 最近、HuggingFace Space で公開されているデモを触る機会がかなり増えました。ブラウザで試せるのは便利なのですが、ZeroGPU の割り当て待ちや GPU 時間制限（数十秒〜数分）があり、本格的に検証しようとすると正直しんどいです。 そこで今回は、.",
+        "headline": "API のバージョン管理を日付ヘッダーとバージョンゲートで設計する",
+        "description": "API 設計ガイド のシリーズと同じプロジェクトで、API のバージョン管理の方式を決めて実装した。 問題 公開した後でも、設計の変更で API を破壊的に変えなければならないことがある。大きな作り直しに限らず、フィールド名の誤りを直すような小さな修正でも同じである。 {.",
         "author": {
             "@type": "Organization",
             "name": "Qiita - 人気の記事"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-07-05T00:05:44",
-        "dateModified": "2026-07-05T23:02:39.003850",
+        "datePublished": "2026-12-05T11:59:39",
+        "dateModified": "2026-12-08T04:51:20.019038",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_7310.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_7310.html",
-        "articleSection": "その他",
-        "keywords": ["本"]
+        "articleSection": "テクノロジー",
+        "keywords": []
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "その他",
-                "item": "https://toy1021.github.io/affiliate2/#category=その他"
+                "name": "テクノロジー",
+                "item": "https://toy1021.github.io/affiliate2/#category=テクノロジー"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "HuggingFace Space のデモをローカルに移行してみた。コード改修はたった1行だった",
+                "name": "API のバージョン管理を日付ヘッダーとバージョンゲートで設計する",
                 "item": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_7310.html"
             }
         ]
@@ -113,38 +113,37 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=その他">その他</a></li>
-                <li aria-current="page">HuggingFace Space のデモをローカルに移行してみた。コード改修はたった1行だった</li>
+                <li><a href="../#category=テクノロジー">テクノロジー</a></li>
+                <li aria-current="page">API のバージョン管理を日付ヘッダーとバージョンゲートで設計する</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>HuggingFace Space のデモをローカルに移行してみた。コード改修はたった1行だった</h1>
+                <h1>API のバージョン管理を日付ヘッダーとバージョンゲートで設計する</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://qiita.com/engchina/items/f9d45a1581d7de62eaf2?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
-                    <span class="category">カテゴリ: その他</span>
-                    <time datetime="2026-07-05T00:05:44">
-                        公開: 2026-07-05T00:05:44
+                    <span class="source">出典: <a href="https://qiita.com/aruki/items/77ec2a914a4e711053f6?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
+                    <span class="category">カテゴリ: テクノロジー</span>
+                    <time datetime="2026-12-05T11:59:39">
+                        公開: 2026-12-05T11:59:39
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約1分で読めます</span>
-                </div>
-                <div class="article-tags">
-                    <span class="tag">本</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    初めに
-最近、HuggingFace Space で公開されているデモを触る機会がかなり増えました。ブラウザで試せるのは便利なのですが、ZeroGPU の割り当て待ちや GPU 時間制限（数十秒〜数分）があり、本格的に検証しようとすると正直しんどいです。
-そこで今回は、...
+                    API 設計ガイド のシリーズと同じプロジェクトで、API のバージョン管理の方式を決めて実装した。
+
+問題
+公開した後でも、設計の変更で API を破壊的に変えなければならないことがある。大きな作り直しに限らず、フィールド名の誤りを直すような小さな修正でも同じである。
+{...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://qiita.com/engchina/items/f9d45a1581d7de62eaf2?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://qiita.com/aruki/items/77ec2a914a4e711053f6?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -153,24 +152,9 @@
             <aside class="related-products">
                 <h2>🛒 この記事に関連するおすすめ商品</h2>
                 
-                <div class="affiliate-section">
-                    <h3>記事内容に関連する商品</h3>
-                    <div class="affiliate-grid">
-                        <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%9C%AC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="本 - Amazon検索結果をAmazonで購入">
-                                <div class="product-info">
-                                    <div class="product-title">本 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで本に関連する商品をチェック</div>
-                                    <div class="product-price">価格を確認</div>
-                                    <div class="platform-badge">Amazon</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>その他関連のおすすめ</h3>
+                    <h3>テクノロジー関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
                             <a href="https://www.amazon.co.jp/s?k=%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="テクノロジー - Amazon検索結果をAmazonで購入">
@@ -201,16 +185,16 @@
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="気になる記になる_4404.html">
+                    <a href="Qiita_-_人気の記事_6409.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">ソニー、フラッグシップワイヤレスヘッドホン「WH-1000XM6」にグリーン系の新色を追加か</span>
+                        <span class="nav-title">新しいプロジェクトのキャッチアップ期間って難しい</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Qiita_-_人気の記事_151.html">
+                    <a href="Qiita_-_人気の記事_7724.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">Copilotが生成した日本語トランスコンパイラ言語 Re:Mindの原型をGitHub Copil...</span>
+                        <span class="nav-title">Kotlinで円周率を計算してみよう</span>
                     </a>
                 </div>
             </div>
@@ -223,53 +207,52 @@
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_3627.html">
-                        <h3>16歳未満のSNS禁止に賛成？反対？　米国の調査結果は</h3>
+                    <a href="Yahoo_ニュース・トピックス_-_IT_1892.html">
+                        <h3>ミルク作り20秒 ベビーテック進化</h3>
                         <div class="related-meta">
-                            <span class="category">その他</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="category">テクノロジー</span>
+                            <span class="source">Yahoo!ニュース・トピックス - IT</span>
                         </div>
-                        <p class="related-summary">子どもの成長期におけるSNSの利用を政府が法で禁止すべきだという運動が勢いを増しており、米国の成人の過半数がこれに賛同しているようだ。.</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_2541.html">
-                        <h3>JR西日本、自動運転「レベル4」のバス走行試験を開始</h3>
+                    <a href="ASCII_jp__トップ_5025.html">
+                        <h3>親指ホイールで拡大・縮小！ ナカバヤシ、最大3台接続の「感動ホイールマウス」新モデル発売</h3>
                         <div class="related-meta">
-                            <span class="category">その他</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">東広島市とJR西日本は7月3日、自動運転レベル4の認可取得に向けたバスの走行試験を、7月7日から東広島市内の公道で始めると発表した。JR西条駅と広島大学東広島キャンパスを結ぶ県道・市道「ブールバール」...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_4104.html">
-                        <h3>ドコモ回線契約13件で本人確認不備、エディオンと兼松に是正命令--ドコモ本体にも指導　総務省</h3>
-                        <div class="related-meta">
-                            <span class="category">その他</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">総務省は7月3日、携帯電話不正利用防止法に違反したとして、兼松コミュニケーションズ（東京都渋谷区）とエディオン（大阪市）に違反の是正を命じたと発表した。両社とエディオンの媒介業者であるライクスタッフィ...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="ASCII_jp__トップ_7360.html">
-                        <h3>コスパよくね？ ブラウンの11in1グルーマーが8,300円。ヒゲも髪も体毛もこれ1本</h3>
-                        <div class="related-meta">
-                            <span class="category">その他</span>
+                            <span class="category">テクノロジー</span>
                             <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">ブラウンの11in1マルチグルーマー「MGK5565」がAmazonプライム限定セール対象。参考価格10,800円のところ、23％オフの8,300円で販売中。ヒゲ・ヘアー・全身の手入れに対応した11i...</p>
+                        <p class="related-summary">ナカバヤシは「側面ホイール付感動ホイールマウス」を12月上旬から順次発売。親指で拡大縮小でき、専用ソフトで横スクロールや音量調整にも変更可能。高速・精密スクロールの自動切り替え、静音ボタン、最大3台接...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_3280.html">
-                        <h3>【AWS Summit Japan 2026】2日目参加レポート</h3>
+                    <a href="ASCII_jp__トップ_8942.html">
+                        <h3>12/9開幕｜分散型イベント「Tokyo Tech Week 2026」都内各所で60以上の関連イベント</h3>
                         <div class="related-meta">
-                            <span class="category">その他</span>
-                            <span class="source">Qiita - 人気の記事</span>
+                            <span class="category">テクノロジー</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">はじめに AWS Summit Japan 2026に参加しました！ 本記事は、2日目の参加レポートになります！ 1日目の記事も投稿済みですので、そちらもご覧いただけますと幸いです！ 2日目のスケジュ...</p>
+                        <p class="related-summary">一般社団法人スタートアップエコシステム協会（SEAJ）が事務局を務める分散型スタートアップイベント「Tokyo Tech Week 2026」が、2026年12月9日（水）に開幕する。.</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="ASCII_jp__トップ_9433.html">
+                        <h3>M&amp;Aロイヤルアドバイザリー、2026年10月期 通期決算説明会を12月14日（月）に開催</h3>
+                        <div class="related-meta">
+                            <span class="category">テクノロジー</span>
+                            <span class="source">ASCII.jp － トップ</span>
+                        </div>
+                        <p class="related-summary">M&amp;Aロイヤルアドバイザリー、2026年10月期 通期決算説明会を12月14日（月）に開催.</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="ASCII_jp__トップ_530.html">
+                        <h3>【REFOLMO Med】健やかさを育む環境とは｜心・暮らし・地球から考える未病予防を学ぶ無料ウェビナーを開催</h3>
+                        <div class="related-meta">
+                            <span class="category">テクノロジー</span>
+                            <span class="source">ASCII.jp － トップ</span>
+                        </div>
+                        <p class="related-summary">【REFOLMO Med】健やかさを育む環境とは｜心・暮らし・地球から考える未病予防を学ぶ無料ウェビナーを開催.</p>
                     </a>
                 </article>
             </div>

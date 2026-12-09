@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Reservoir Computing で公開ベンチマークの異常検知をやってみる | 日本のテックニュース速報</title>
-    <meta name="description" content="はじめに 今までの記事では自分で作った合成データだけでしたが、今回は外部の公開ベンチマークを使います。MGAB (Mackey-Glass Anomaly Benchmark) です。 先に正直に書いておくと、MGAB は「実データ」ではありません">
-    <meta name="keywords" content="Mac">
+    <title>Go言語+Dockerで家電を自動化してみた | 日本のテックニュース速報</title>
+    <meta name="description" content="この記事はAgent Grow Advent Calendar 2026の記事です。 完成したGoのソースコードは約2000行、使用するファイルも複数ありすべて解説するのは不可能なため一部抜粋して解説します。そのため説明が足りないところが多々あるかと思います">
+    <meta name="keywords" content="Docker">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Reservoir Computing で公開ベンチマークの異常検知をやってみる">
-    <meta property="og:description" content="はじめに 今までの記事では自分で作った合成データだけでしたが、今回は外部の公開ベンチマークを使います。MGAB (Mackey-Glass Anomaly Benchmark) です。 先に正直に書いておくと、MGAB は「実データ」ではありません">
+    <meta property="og:title" content="Go言語+Dockerで家電を自動化してみた">
+    <meta property="og:description" content="この記事はAgent Grow Advent Calendar 2026の記事です。 完成したGoのソースコードは約2000行、使用するファイルも複数ありすべて解説するのは不可能なため一部抜粋して解説します。そのため説明が足りないところが多々あるかと思います">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_476.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Reservoir Computing で公開ベンチマークの異常検知をやってみる">
-    <meta name="twitter:description" content="はじめに 今までの記事では自分で作った合成データだけでしたが、今回は外部の公開ベンチマークを使います。MGAB (Mackey-Glass Anomaly Benchmark) です。 先に正直に書いておくと、MGAB は「実データ」ではありません">
+    <meta name="twitter:title" content="Go言語+Dockerで家電を自動化してみた">
+    <meta name="twitter:description" content="この記事はAgent Grow Advent Calendar 2026の記事です。 完成したGoのソースコードは約2000行、使用するファイルも複数ありすべて解説するのは不可能なため一部抜粋して解説します。そのため説明が足りないところが多々あるかと思います">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Reservoir Computing で公開ベンチマークの異常検知をやってみる",
-        "description": "はじめに 今までの記事では自分で作った合成データだけでしたが、今回は外部の公開ベンチマークを使います。MGAB (Mackey-Glass Anomaly Benchmark) です。 先に正直に書いておくと、MGAB は「実データ」ではありません",
+        "headline": "Go言語+Dockerで家電を自動化してみた",
+        "description": "この記事はAgent Grow Advent Calendar 2026の記事です。 完成したGoのソースコードは約2000行、使用するファイルも複数ありすべて解説するのは不可能なため一部抜粋して解説します。そのため説明が足りないところが多々あるかと思います",
         "author": {
             "@type": "Organization",
             "name": "Zennのトレンド"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-10-12T01:49:27",
-        "dateModified": "2026-10-12T08:43:53.522428",
+        "datePublished": "2026-12-08T23:00:06",
+        "dateModified": "2026-12-09T17:42:12.317113",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_476.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_476.html",
-        "articleSection": "Apple製品",
-        "keywords": ["Mac"]
+        "articleSection": "テクノロジー",
+        "keywords": ["Docker"]
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "Apple製品",
-                "item": "https://toy1021.github.io/affiliate2/#category=Apple製品"
+                "name": "テクノロジー",
+                "item": "https://toy1021.github.io/affiliate2/#category=テクノロジー"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Reservoir Computing で公開ベンチマークの異常検知をやってみる",
+                "name": "Go言語+Dockerで家電を自動化してみた",
                 "item": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_476.html"
             }
         ]
@@ -113,40 +113,36 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=Apple製品">Apple製品</a></li>
-                <li aria-current="page">Reservoir Computing で公開ベンチマークの異常検知をやってみる</li>
+                <li><a href="../#category=テクノロジー">テクノロジー</a></li>
+                <li aria-current="page">Go言語+Dockerで家電を自動化してみた</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>Reservoir Computing で公開ベンチマークの異常検知をやってみる</h1>
+                <h1>Go言語+Dockerで家電を自動化してみた</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://zenn.dev/kotton_mas/articles/rc-basics-05-anomaly-detection" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
-                    <span class="category">カテゴリ: Apple製品</span>
-                    <time datetime="2026-10-12T01:49:27">
-                        公開: 2026-10-12T01:49:27
+                    <span class="source">出典: <a href="https://zenn.dev/agent_grow/articles/c911ed17c98bae" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
+                    <span class="category">カテゴリ: テクノロジー</span>
+                    <time datetime="2026-12-08T23:00:06">
+                        公開: 2026-12-08T23:00:06
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約2分で読めます</span>
                 </div>
                 <div class="article-tags">
-                    <span class="tag">Mac</span>
+                    <span class="tag">Docker</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    はじめに
-今までの記事では自分で作った合成データだけでしたが、今回は外部の公開ベンチマークを使います。MGAB (Mackey-Glass Anomaly Benchmark) です。
-先に正直に書いておくと、MGAB は「実データ」ではありません。Mackey-Glass 系列に人工的な異常区間を挿入して作られた合成ベンチマークです。実データ (UCR Anomaly Archive) も候補にはしたのですが、今回は回していません。理由は最後に書きます。
-やることは単純で、ESN で1ステップ先を予測して、その残差の異常さでアラートを出すというもの。
-スコアの系統を6つ並べました。...
+                    この記事はAgent Grow Advent Calendar 2026の記事です。 完成したGoのソースコードは約2000行、使用するファイルも複数ありすべて解説するのは不可能なため一部抜粋して解説します。そのため説明が足りないところが多々あるかと思います。仕様をすべて網羅する記事ではないため、予めご了承ください。 家電を自動化するにはセンサーが必要です。 AmazonにあるNature Remo mini 2を使って自動化していきます。 この製品には室温センサーのみ搭載されています。 Nature Remoは1万円程度で人感、照度、湿度、室温のセンサーが搭載されたものがありますが、そ...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://zenn.dev/kotton_mas/articles/rc-basics-05-anomaly-detection" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://zenn.dev/agent_grow/articles/c911ed17c98bae" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -159,30 +155,10 @@
                     <h3>記事内容に関連する商品</h3>
                     <div class="affiliate-grid">
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=Mac&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="Mac - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=Docker&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="Docker - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">Mac - Amazon検索結果</div>
-                                    <div class="product-description">AmazonでMacに関連する商品をチェック</div>
-                                    <div class="product-price">価格を確認</div>
-                                    <div class="platform-badge">Amazon</div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=iPhone&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="iPhone - Amazon検索結果をAmazonで購入">
-                                <div class="product-info">
-                                    <div class="product-title">iPhone - Amazon検索結果</div>
-                                    <div class="product-description">AmazonでiPhoneに関連する商品をチェック</div>
-                                    <div class="product-price">価格を確認</div>
-                                    <div class="platform-badge">Amazon</div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=MacBook&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="MacBook - Amazon検索結果をAmazonで購入">
-                                <div class="product-info">
-                                    <div class="product-title">MacBook - Amazon検索結果</div>
-                                    <div class="product-description">AmazonでMacBookに関連する商品をチェック</div>
+                                    <div class="product-title">Docker - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでDockerに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -192,23 +168,23 @@
                 </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>Apple製品関連のおすすめ</h3>
+                    <h3>テクノロジー関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=iPhone&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="iPhone - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="テクノロジー - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">iPhone - Amazon検索結果</div>
-                                    <div class="product-description">AmazonでiPhoneに関連する商品をチェック</div>
+                                    <div class="product-title">テクノロジー - Amazon検索結果</div>
+                                    <div class="product-description">Amazonでテクノロジーに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=MacBook&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="MacBook - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="ガジェット - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">MacBook - Amazon検索結果</div>
-                                    <div class="product-description">AmazonでMacBookに関連する商品をチェック</div>
+                                    <div class="product-title">ガジェット - Amazon検索結果</div>
+                                    <div class="product-description">Amazonでガジェットに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -223,16 +199,16 @@
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Zennのトレンド_2423.html">
+                    <a href="Zennのトレンド_5583.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">Microsoft-Decision-1でAI-OCRの品質ゲートを作ってみた</span>
+                        <span class="nav-title">TLA+とTLC入門：順番によって起きるバグを形式検証で発見する</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Qiita_-_人気の記事_4895.html">
+                    <a href="気になる記になる_1588.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">個人開発者よ、Honoを使え</span>
+                        <span class="nav-title">卓上ロボット型｢HomeView｣は2027年に発売か——約9インチの大型ディスプレイと可動式アーム...</span>
                     </a>
                 </div>
             </div>
@@ -245,53 +221,53 @@
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="iPhone_Mania_4552.html">
-                        <h3>HomePod miniとApple TV 4K今週予約開始か〜10月30日発売</h3>
+                    <a href="ASCII_jp__トップ_3367.html">
+                        <h3>RTX 5080・メモリー64GB搭載PCが8万9000円引き！ 12月10日限定セール</h3>
                         <div class="related-meta">
-                            <span class="category">Apple製品</span>
-                            <span class="source">iPhone Mania</span>
+                            <span class="category">テクノロジー</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">BloombergのMark Gurman氏の報道をもとにMacRumorsが伝えたところによると、新型HomePod mini 2と新型Apple TV 4K（第4世代）は今週中に予約受付が始まり、...</p>
+                        <p class="related-summary">パソコンショップSEVENは12月10日0時～23時59分、全10商品を対象に24時間限定セールを開催。RTX 5080・64GBメモリー搭載PCが8万9000円引きの税抜74万6800円に。Ryze...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="iPhone_Mania_4121.html">
-                        <h3>iPhoneのアクションボタンは消音のままでいい？約3年変えなかった理由</h3>
+                    <a href="気になる記になる_7256.html">
+                        <h3>｢Windows 11｣がまもなくダイナミックテーマに対応か——時間帯に応じて壁紙やライト・ダークモードを自動で切り替え</h3>
                         <div class="related-meta">
-                            <span class="category">Apple製品</span>
-                            <span class="source">iPhone Mania</span>
-                        </div>
-                        <p class="related-summary">iPhone15 Proのアクションボタンを、購入から約3年間「消音モード」のまま使っています。アクションボタンはiPhone15 Pro／15 Pro Maxで初めて採用され、その後の対応モデルにも...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="気になる記になる_6097.html">
-                        <h3>新型Apple TV 4Kと新型HomePod miniの予約受付は今週から開始か – 発売は10月30日</h3>
-                        <div class="related-meta">
-                            <span class="category">Apple製品</span>
+                            <span class="category">テクノロジー</span>
                             <span class="source">気になる、記になる…</span>
                         </div>
-                        <p class="related-summary">新型Apple TV 4Kと新型HomePod miniは現地時間10月13日にスマートホームハブ製品「HomeView」と共に発表されるものの、両製品の発売は10月30日になると言われていますが、予...</p>
+                        <p class="related-summary">Windows Latestによると、Microsoftが、Microsoftは、設定地域のタイムゾーンに合わせて、壁紙を昼用と夜用で自動的に切り替えるダイナミックテーマを「Windows 11」に導...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="気になる記になる_4832.html">
-                        <h3>Apple、10月27日から28日にかけてインフルエンサー向けイベントを準備中</h3>
+                    <a href="気になる記になる_6459.html">
+                        <h3>Shokz、｢耳に福くる Shokz 福袋 2027｣を12月16日に発売——｢OpenDots One｣＋｢α｣の2台...</h3>
                         <div class="related-meta">
-                            <span class="category">Apple製品</span>
+                            <span class="category">テクノロジー</span>
                             <span class="source">気になる、記になる…</span>
                         </div>
-                        <p class="related-summary">Appleは10月27日頃に新製品を発表すると言われていますが、そのことを報告していたBloombergのMark Gurman氏が、Appleのマーケティングチームがその発表を巡り、インフルエンサー...</p>
+                        <p class="related-summary">Shokzが、一年の感謝を込めて、数量限定の福袋「耳に福くる Shokz 福袋 2027」を12月16日に発売することを案内しています。 「耳に福くる Shokz 福袋2027」の29,880円（税込...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="気になる記になる_7231.html">
-                        <h3>Apple、一部の直営店で｢iPhone Duo｣の大規模なデモ体験を提供へ</h3>
+                    <a href="ASCII_jp__トップ_4480.html">
+                        <h3>RTX 5060搭載の15.6型ゲーミングノートPCが20万円台！ MSI「Cyborg 15」がタイムセール中</h3>
                         <div class="related-meta">
-                            <span class="category">Apple製品</span>
-                            <span class="source">気になる、記になる…</span>
+                            <span class="category">テクノロジー</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">Appleは今週末の10月16日より「iPhone Duo」の予約受付を開始し、10月23日に発売しますが、BloombergのMark Gurman氏によると、Appleは「iPhone Duo」の...</p>
+                        <p class="related-summary">6型ゲーミングノートPC「Cyborg 15」が販売中だ。過去価格は24万9800円だが、タイムセールにより17％オフの20万7800円で購入できる（12月9日時点）。.</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="ASCII_jp__トップ_498.html">
+                        <h3>RTX 5060 Ti搭載で22万4800円！ 注目のお買い得ゲーミングPCはこれだ！</h3>
+                        <div class="related-meta">
+                            <span class="category">テクノロジー</span>
+                            <span class="source">ASCII.jp － トップ</span>
+                        </div>
+                        <p class="related-summary">購入価格は抑えたい、でもスペックが低くても困る……そんな人に注目してほしいのが、ストームの「GKB-PSK57X56TiM」というモデルだ。.</p>
                     </a>
                 </article>
             </div>

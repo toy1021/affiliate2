@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>1年半かけて育ててきたAI開発フロー | 日本のテックニュース速報</title>
-    <meta name="description" content="dev/sprix_it/articles/9d7519eb249681 前提として、私の考えとしては、 AI駆動開発の手法に良し悪しや正解はな. はじめに ! この記事で紹介する開発フローは、会社全体で採用しているものではなく、私個人が普段の開発で使っているものです">
-    <meta name="keywords" content="AI,Claude,EV">
+    <title>E2EをAIに丸投げする前の整備 | 日本のテックニュース速報</title>
+    <meta name="description" content="この記事は レバテック開発部 Advent Calendar 2026 16日目の記事です。 E2Eテストを書く量は増やしたい。AIに丸投げすれば増える。ただし、書かせたものを人が確かめ、テストが失敗したら人が直すのでは、丸投げしたことにならない">
+    <meta name="keywords" content="AI">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="1年半かけて育ててきたAI開発フロー">
-    <meta property="og:description" content="dev/sprix_it/articles/9d7519eb249681 前提として、私の考えとしては、 AI駆動開発の手法に良し悪しや正解はな. はじめに ! この記事で紹介する開発フローは、会社全体で採用しているものではなく、私個人が普段の開発で使っているものです">
+    <meta property="og:title" content="E2EをAIに丸投げする前の整備">
+    <meta property="og:description" content="この記事は レバテック開発部 Advent Calendar 2026 16日目の記事です。 E2Eテストを書く量は増やしたい。AIに丸投げすれば増える。ただし、書かせたものを人が確かめ、テストが失敗したら人が直すのでは、丸投げしたことにならない">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_7090.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="1年半かけて育ててきたAI開発フロー">
-    <meta name="twitter:description" content="dev/sprix_it/articles/9d7519eb249681 前提として、私の考えとしては、 AI駆動開発の手法に良し悪しや正解はな. はじめに ! この記事で紹介する開発フローは、会社全体で採用しているものではなく、私個人が普段の開発で使っているものです">
+    <meta name="twitter:title" content="E2EをAIに丸投げする前の整備">
+    <meta name="twitter:description" content="この記事は レバテック開発部 Advent Calendar 2026 16日目の記事です。 E2Eテストを書く量は増やしたい。AIに丸投げすれば増える。ただし、書かせたものを人が確かめ、テストが失敗したら人が直すのでは、丸投げしたことにならない">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "1年半かけて育ててきたAI開発フロー",
-        "description": "dev/sprix_it/articles/9d7519eb249681 前提として、私の考えとしては、 AI駆動開発の手法に良し悪しや正解はな. はじめに ! この記事で紹介する開発フローは、会社全体で採用しているものではなく、私個人が普段の開発で使っているものです",
+        "headline": "E2EをAIに丸投げする前の整備",
+        "description": "この記事は レバテック開発部 Advent Calendar 2026 16日目の記事です。 E2Eテストを書く量は増やしたい。AIに丸投げすれば増える。ただし、書かせたものを人が確かめ、テストが失敗したら人が直すのでは、丸投げしたことにならない",
         "author": {
             "@type": "Organization",
             "name": "Zennのトレンド"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-09-17T03:42:55",
-        "dateModified": "2026-09-20T14:00:11.322424",
+        "datePublished": "2026-12-16T03:00:06",
+        "dateModified": "2026-12-17T18:52:37.708183",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_7090.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_7090.html",
-        "articleSection": "プログラミング",
-        "keywords": ["AI","Claude","EV"]
+        "articleSection": "AI・機械学習",
+        "keywords": ["AI"]
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "プログラミング",
-                "item": "https://toy1021.github.io/affiliate2/#category=プログラミング"
+                "name": "AI・機械学習",
+                "item": "https://toy1021.github.io/affiliate2/#category=AI・機械学習"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "1年半かけて育ててきたAI開発フロー",
+                "name": "E2EをAIに丸投げする前の整備",
                 "item": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_7090.html"
             }
         ]
@@ -113,47 +113,36 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=プログラミング">プログラミング</a></li>
-                <li aria-current="page">1年半かけて育ててきたAI開発フロー</li>
+                <li><a href="../#category=AI・機械学習">AI・機械学習</a></li>
+                <li aria-current="page">E2EをAIに丸投げする前の整備</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>1年半かけて育ててきたAI開発フロー</h1>
+                <h1>E2EをAIに丸投げする前の整備</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://zenn.dev/sprix_it/articles/db685b8fd6bffe" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
-                    <span class="category">カテゴリ: プログラミング</span>
-                    <time datetime="2026-09-17T03:42:55">
-                        公開: 2026-09-17T03:42:55
+                    <span class="source">出典: <a href="https://zenn.dev/levtech/articles/c022b2c9d5c019" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
+                    <span class="category">カテゴリ: AI・機械学習</span>
+                    <time datetime="2026-12-16T03:00:06">
+                        公開: 2026-12-16T03:00:06
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約2分で読めます</span>
                 </div>
                 <div class="article-tags">
                     <span class="tag">AI</span>
-                    <span class="tag">Claude</span>
-                    <span class="tag">EV</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    はじめに
-!
-この記事で紹介する開発フローは、会社全体で採用しているものではなく、私個人が普段の開発で使っているものです。
-私自身の開発スタイルや業務に合わせて育てているものとして読んでいただければと思います。
-
-去年からClaude Codeを実務に取り入れて、いろいろと試してきました。
-以前、サブエージェントで「思考をレビューする」開発フローを組んだ話を書きましたが、あれから数か月経ち、形がかなり変わりました。
-https://zenn.dev/sprix_it/articles/9d7519eb249681
-前提として、私の考えとしては、
-AI駆動開発の手法に良し悪しや正解はな...
+                    この記事は レバテック開発部 Advent Calendar 2026 16日目の記事です。 E2Eテストを書く量は増やしたい。AIに丸投げすれば増える。ただし、書かせたものを人が確かめ、テストが失敗したら人が直すのでは、丸投げしたことにならない。作り方の取り決めを、文書に書いて読んでもらうものから、守られていなければエラーとして出るものに移すしかない。 E2Eテストには規約がある。「テストケースにSQLを直接書かない」「ページオブジェクトの中で無条件に画面遷移しない」「待機に固定秒数を使わない」といった、どこに何を書くかの取り決めだ。この種の規約はたいてい文書に書かれる。README、...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://zenn.dev/sprix_it/articles/db685b8fd6bffe" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://zenn.dev/levtech/articles/c022b2c9d5c019" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -185,37 +174,27 @@ AI駆動開発の手法に良し悪しや正解はな...
                                 </div>
                             </a>
                         </div>
-                        <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=Claude&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="Claude - Amazon検索結果をAmazonで購入">
-                                <div class="product-info">
-                                    <div class="product-title">Claude - Amazon検索結果</div>
-                                    <div class="product-description">AmazonでClaudeに関連する商品をチェック</div>
-                                    <div class="product-price">価格を確認</div>
-                                    <div class="platform-badge">Amazon</div>
-                                </div>
-                            </a>
-                        </div>
                     </div>
                 </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>プログラミング関連のおすすめ</h3>
+                    <h3>AI・機械学習関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=AI&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AI - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">プログラミング - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-title">AI - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAIに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="機械学習 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">技術書 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
+                                    <div class="product-title">機械学習 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで機械学習に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -230,16 +209,16 @@ AI駆動開発の手法に良し悪しや正解はな...
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Zennのトレンド_7083.html">
+                    <a href="気になる記になる_9906.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">作るものが決まらないのは、発想力のせいなのか？：AIハッカソンで優勝したときのアイデアの出し方</span>
+                        <span class="nav-title">Anker、iPhone 18 Pro向けケース「Anker Magnetic Phone Case...</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Zennのトレンド_6815.html">
+                    <a href="Qiita_-_人気の記事_6049.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">WebMCPを試してみた感想。フロントエンドの必須技術になりそうな予感。</span>
+                        <span class="nav-title">今すぐLeanを使ってください</span>
                     </a>
                 </div>
             </div>
@@ -252,53 +231,52 @@ AI駆動開発の手法に良し悪しや正解はな...
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="ASCII_jp__トップ_6156.html">
-                        <h3>最大720Hz駆動の衝撃！ ASUSフラグシップOLEDディスプレー「ROG Swift OLED PG259QWS A...</h3>
+                    <a href="Publickey_9170.html">
+                        <h3>WebアプリホスティングのRailway、静的Webサイトのホスティングを無料で提供へ</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">ASCII.jp － トップ</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">Publickey</span>
                         </div>
-                        <p class="related-summary">ASUSが最大720Hz駆動のゲーミングディスプレー「ROG Swift OLED PG259QWS Ace」を東京ゲームショウ2026で展示。eスポーツの定番ディスプレーを目指すべく、ASUSでディ...</p>
+                        <p class="related-summary">Webアプリケーションのホスティングサービスを提供しているRailwayは、無料で静的Webサイトのホスティングを提供する新サービス「Railway Websites」を発表しました。 Introdu...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="気になる記になる_8128.html">
-                        <h3>ユニコードコンソーシアム、｢Unicode 18.0｣を正式に発表 ｰ 9つの絵文字が追加</h3>
+                    <a href="気になる記になる_7474.html">
+                        <h3>LINEヤフー、AI機能を無料版の3倍使える｢Agent i+ プラン｣を提供開始——月額480円で単独加入も可</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
+                            <span class="category">AI・機械学習</span>
                             <span class="source">気になる、記になる…</span>
                         </div>
-                        <p class="related-summary">0」を正式にリリースしました。 「Unicode 18. ユニコードコンソーシアムが、現地時間9月16日に「Unicode 18. 0」では、新たに13,007文字が追加され、収録文字数の総計は172...</p>
+                        <p class="related-summary">本日、LINEヤフーが、月額制サービス「LYPプレミアム」より、LINEヤフーが提供するAIエージェント「Agent i」の機能を無料版の3倍多く使用できる「Agent i+ プラン」の提供を開始しま...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_8171.html">
-                        <h3>エンジニアとしては、タスクマネージャーくらい見れるようになりたい</h3>
+                    <a href="iPhone_Mania_1219.html">
+                        <h3>Claudeに声で頼んでiPhoneウィジェット作成、色変更も試した</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Qiita - 人気の記事</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">iPhone Mania</span>
                         </div>
-                        <p class="related-summary">はじめに 俺だってエンジニアとして、タスクマネージャーくらい見られるようになりたいです。 この記事は、俺が「タスクマネージャー確認しようや」といつか言える日が来ることを願ってまとめたブログです。 今の...</p>
+                        <p class="related-summary">Claudeに声で頼んで作ったのは、3件のタスクと残り件数を表示するiPhoneウィジェットです。ホーム画面への配置や配色変更、完了チェック時にアプリが開く挙動を試し、今回できたことと、利用枠に関する...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Zennのトレンド_2047.html">
-                        <h3>Jevでハーネスエンジニアリング</h3>
+                    <a href="Yahoo_ニュース・トピックス_-_IT_4081.html">
+                        <h3>建設業界のAI 若手成長どう支える</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">Yahoo!ニュース・トピックス - IT</span>
+                        </div>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Zennのトレンド_5050.html">
+                        <h3>HCP Terraform のインシデントを受けて、やっておいて良かったこと、やっておけば良かったこと</h3>
+                        <div class="related-meta">
+                            <span class="category">AI・機械学習</span>
                             <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">jp/magazine/SD/archive/2026/202610 Jevって？ Jevは、状態と質問を受け取り、型付きの回答を確率とともに返すモデルである。チャッピー！それってLLMと何が違うの？...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="Zennのトレンド_7103.html">
-                        <h3>GitHub Copilot app を使いこなす</h3>
-                        <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Zennのトレンド</span>
-                        </div>
-                        <p class="related-summary">GitHub Copilot app を、設定・セッション・自動化・スラッシュコマンドの観点から整理する入門書です。.</p>
+                        <p class="related-summary">こんにちは、@key60228です。 この記事は AI Shift Advent Calendar 2026 の17日目の記事です。 AI Shift では Terraform の実行環境として HC...</p>
                     </a>
                 </article>
             </div>

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CとGoの生成コードを読む ― アセンブリから見る言語設計の違い | 日本のテックニュース速報</title>
-    <meta name="description" content="同じ処理をCとGoで実装し、生成されるアセンブリを比較する。ABI、境界チェック、スタック、GC、Escape Analysis、インライン化などを実際の生成コードから追い、CとGoの言語設計・コンパイラ・ランタイムの違いを読み解く。.">
-    <meta name="keywords" content="テクノロジー,ニュース,IT">
+    <title>AI駆動開発の認知負荷を下げるために自分がやっている工夫 | 日本のテックニュース速報</title>
+    <meta name="description" content="こんにちは。今回は、AIを使ってソフトウェア開発を進める中で増え続ける「認知負荷」をどう下げているか、自分が実践している工夫や考え方について書いてみます。 この記事で想定しているのは、次のような開発現場です">
+    <meta name="keywords" content="AI">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="CとGoの生成コードを読む ― アセンブリから見る言語設計の違い">
-    <meta property="og:description" content="同じ処理をCとGoで実装し、生成されるアセンブリを比較する。ABI、境界チェック、スタック、GC、Escape Analysis、インライン化などを実際の生成コードから追い、CとGoの言語設計・コンパイラ・ランタイムの違いを読み解く。.">
+    <meta property="og:title" content="AI駆動開発の認知負荷を下げるために自分がやっている工夫">
+    <meta property="og:description" content="こんにちは。今回は、AIを使ってソフトウェア開発を進める中で増え続ける「認知負荷」をどう下げているか、自分が実践している工夫や考え方について書いてみます。 この記事で想定しているのは、次のような開発現場です">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_2207.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,15 +17,15 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="CとGoの生成コードを読む ― アセンブリから見る言語設計の違い">
-    <meta name="twitter:description" content="同じ処理をCとGoで実装し、生成されるアセンブリを比較する。ABI、境界チェック、スタック、GC、Escape Analysis、インライン化などを実際の生成コードから追い、CとGoの言語設計・コンパイラ・ランタイムの違いを読み解く。.">
+    <meta name="twitter:title" content="AI駆動開発の認知負荷を下げるために自分がやっている工夫">
+    <meta name="twitter:description" content="こんにちは。今回は、AIを使ってソフトウェア開発を進める中で増え続ける「認知負荷」をどう下げているか、自分が実践している工夫や考え方について書いてみます。 この記事で想定しているのは、次のような開発現場です">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
     <link rel="canonical" href="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_2207.html">
     
     <!-- アクセシビリティ改善 -->
-    <meta name="reading-time" content="1">
+    <meta name="reading-time" content="2">
     <meta name="content-language" content="ja">
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" as="style">
     
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "CとGoの生成コードを読む ― アセンブリから見る言語設計の違い",
-        "description": "同じ処理をCとGoで実装し、生成されるアセンブリを比較する。ABI、境界チェック、スタック、GC、Escape Analysis、インライン化などを実際の生成コードから追い、CとGoの言語設計・コンパイラ・ランタイムの違いを読み解く。.",
+        "headline": "AI駆動開発の認知負荷を下げるために自分がやっている工夫",
+        "description": "こんにちは。今回は、AIを使ってソフトウェア開発を進める中で増え続ける「認知負荷」をどう下げているか、自分が実践している工夫や考え方について書いてみます。 この記事で想定しているのは、次のような開発現場です",
         "author": {
             "@type": "Organization",
             "name": "Zennのトレンド"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-09-05T01:33:15",
-        "dateModified": "2026-09-07T19:39:00.148047",
+        "datePublished": "2026-12-18T04:25:45",
+        "dateModified": "2026-12-18T23:24:27.927111",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_2207.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_2207.html",
-        "articleSection": "テクノロジー",
-        "keywords": []
+        "articleSection": "プログラミング",
+        "keywords": ["AI"]
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "テクノロジー",
-                "item": "https://toy1021.github.io/affiliate2/#category=テクノロジー"
+                "name": "プログラミング",
+                "item": "https://toy1021.github.io/affiliate2/#category=プログラミング"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "CとGoの生成コードを読む ― アセンブリから見る言語設計の違い",
+                "name": "AI駆動開発の認知負荷を下げるために自分がやっている工夫",
                 "item": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_2207.html"
             }
         ]
@@ -113,33 +113,36 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=テクノロジー">テクノロジー</a></li>
-                <li aria-current="page">CとGoの生成コードを読む ― アセンブリから見る言語設計の違い</li>
+                <li><a href="../#category=プログラミング">プログラミング</a></li>
+                <li aria-current="page">AI駆動開発の認知負荷を下げるために自分がやっている工夫</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>CとGoの生成コードを読む ― アセンブリから見る言語設計の違い</h1>
+                <h1>AI駆動開発の認知負荷を下げるために自分がやっている工夫</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://zenn.dev/saku0512/books/3735de8d0aa09f" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
-                    <span class="category">カテゴリ: テクノロジー</span>
-                    <time datetime="2026-09-05T01:33:15">
-                        公開: 2026-09-05T01:33:15
+                    <span class="source">出典: <a href="https://zenn.dev/choimake/articles/ai-dev-cognitive-load-tips" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
+                    <span class="category">カテゴリ: プログラミング</span>
+                    <time datetime="2026-12-18T04:25:45">
+                        公開: 2026-12-18T04:25:45
                     </time>
-                    <span class="reading-time" aria-label="推定読了時間">📖 約1分で読めます</span>
+                    <span class="reading-time" aria-label="推定読了時間">📖 約2分で読めます</span>
+                </div>
+                <div class="article-tags">
+                    <span class="tag">AI</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    同じ処理をCとGoで実装し、生成されるアセンブリを比較する。ABI、境界チェック、スタック、GC、Escape Analysis、インライン化などを実際の生成コードから追い、CとGoの言語設計・コンパイラ・ランタイムの違いを読み解く。
+                    こんにちは。今回は、AIを使ってソフトウェア開発を進める中で増え続ける「認知負荷」をどう下げているか、自分が実践している工夫や考え方について書いてみます。 この記事で想定しているのは、次のような開発現場です。 扱う情報の8割くらいがAIによって生成されており、人間が直接読むにはつらい量と粒度になっている タスクが常に100個ほど溜まっており、複数の実装やレビュー依頼を並列でさばかなければならない こうした「情報過多」かつ「高並列」な状況に対して、少しでも負荷を下げて耐えるために自分がやっていることをまとめました。 まずベースにあるのは、生成された情報を自分の目で直接読まないという方針です...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://zenn.dev/saku0512/books/3735de8d0aa09f" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://zenn.dev/choimake/articles/ai-dev-cognitive-load-tips" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -148,25 +151,60 @@
             <aside class="related-products">
                 <h2>🛒 この記事に関連するおすすめ商品</h2>
                 
+                <div class="affiliate-section">
+                    <h3>記事内容に関連する商品</h3>
+                    <div class="affiliate-grid">
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=AI&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AI - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">AI - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAIに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="機械学習 - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">機械学習 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで機械学習に関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">プログラミング - Amazon検索結果</div>
+                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>テクノロジー関連のおすすめ</h3>
+                    <h3>プログラミング関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="テクノロジー - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">テクノロジー - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでテクノロジーに関連する商品をチェック</div>
+                                    <div class="product-title">プログラミング - Amazon検索結果</div>
+                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="ガジェット - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">ガジェット - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでガジェットに関連する商品をチェック</div>
+                                    <div class="product-title">技術書 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -181,16 +219,16 @@
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="気になる記になる_2711.html">
+                    <a href="気になる記になる_6901.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">【セール】SwitchBot製品が｢楽天スーパーSALE｣で最大51％オフに ｰ ｢AIマインドクリ...</span>
+                        <span class="nav-title">Aladdin X、スマート音声アシスタント「Aladdin X Home Hub」を発売——音声で...</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="気になる記になる_3217.html">
+                    <a href="Qiita_-_人気の記事_2261.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">DJI、公式ストアで｢学割プログラム｣を提供開始 ｰ 対象製品が5％オフもしくは3,000円オフで購...</span>
+                        <span class="nav-title">Exastroでパラメータだけ差し替えて同じジョブを再実行する手順：設定値が変わってもジョブは作り直...</span>
                     </a>
                 </div>
             </div>
@@ -203,52 +241,53 @@
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_4133.html">
-                        <h3>テスラのハンドル無し車両「サイバーキャブ」が運行開始　直後に米当局が調査</h3>
+                    <a href="Qiita_-_人気の記事_2032.html">
+                        <h3>Copilot のクラウドセッションに、自分の skills / custom agents を持ち込めるようになった！...</h3>
                         <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="category">プログラミング</span>
+                            <span class="source">Qiita - 人気の記事</span>
                         </div>
-                        <p class="related-summary">テスラは、ロボタクシー「Cybercab（サイバーキャブ）」の一般客向けサービスをテキサス州オースティンで開始した。.</p>
+                        <p class="related-summary">はじめに こんにちは！１人アドカレ１８日目のロホマン シャヒンです！ この記事は、次の Advent Calendar 2026 の18日目です。 VS Code × GitHub Copilot ×...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_2596.html">
-                        <h3>X、「Twitter」商標を当面維持へ　鳥のロゴと「Tweet」は失う可能性</h3>
+                    <a href="ASCII_jp__トップ_2254.html">
+                        <h3>スマートリングが弱点のひとつを克服 Oura Ringがスマホなしで走行距離を推定可能に</h3>
                         <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">ソーシャルメディア「X」（旧Twitter）は、Operation Bluebird（以下、Bluebird）の「Twitter. now」をめぐる訴訟で仮差し止め命令が一部暫定的に認められたことから...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_8837.html">
-                        <h3>傘袋がいらない！ 電動折りたたみ傘「アンブレラZERO」</h3>
-                        <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="気になる記になる_5131.html">
-                        <h3>｢Samsung Galaxy Z Fold8｣、一部ユーザーがメインディスプレイの四隅が大きく沈み込むことを報告 ｰ ...</h3>
-                        <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">気になる、記になる…</span>
-                        </div>
-                        <p class="related-summary">1週間ほど前からXなどで投稿されていますが、Samsungの人気折りたたみ式スマホ「Galaxy Z Fold8」を使用する一部ユーザーから、メインディスプレイの四隅を押すと大きく沈み込むと報告されて...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="ASCII_jp__トップ_2821.html">
-                        <h3>RTX 5090搭載PCが13万8000円引き！ パソコンショップSEVENで24時間限定セール</h3>
-                        <div class="related-meta">
-                            <span class="category">テクノロジー</span>
+                            <span class="category">プログラミング</span>
                             <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">パソコンショップSEVENが9月8日限定の24時間セールを開催。RTX 5090搭載ゲーミングPCなど対象10商品が最大13万8000円オフ、送料無料で購入できます。.</p>
+                        <p class="related-summary">指輪型端末Oura Ringがスマホなしでも走行距離やペースを推定できるようになる。心拍数や腕の振りをもとに算出し、ジムのランニングマシンにも対応。GPSを搭載せず、ソフトウェアの更新で弱点を補った。...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Zennのトレンド_5965.html">
+                        <h3>Rustでホットリロードを実現する仕組みを追う</h3>
+                        <div class="related-meta">
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
+                        </div>
+                        <p class="related-summary">Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そ...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Zennのトレンド_3762.html">
+                        <h3>エンジニアのLean入門ガイド ─ AIが書いたコードの正しさを、どうやって確かめる？</h3>
+                        <div class="related-meta">
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
+                        </div>
+                        <p class="related-summary">「Leanがすごいらしい」と聞いてLeanの公式サイトを開いたものの、数学記号や型理論の用語を見てあまりの敷居の高さにそっとタブを閉じた経験はないでしょうか。 本書は、TypeScriptやRust、...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Zennのトレンド_8014.html">
+                        <h3>ECS Fargate の踏み台に移行した話</h3>
+                        <div class="related-meta">
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
+                        </div>
+                        <p class="related-summary">」 弊社では、アプリケーションの実行基盤として ECS をメインに使っています。ただ、踏み台のようにサービスの外側で開発や運用を支えるサーバーには、EC2 のまま残っているものがいくつかありました。 ...</p>
                     </a>
                 </article>
             </div>

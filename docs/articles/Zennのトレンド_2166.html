@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cloudflare Registrar + R2 で個人開発アプリの公開基盤を構築した記録 | 日本のテックニュース速報</title>
-    <meta name="description" content="はじめに 現在、個人開発でWebアプリを作っています。プロダクト自体は未リリースのため対象アプリに関する詳細説明は省きますが、「独自ドメイン取得〜公開基盤の構築」までを数時間で一気に進めたので、その際の手順・設定値・ハマりどころを記事として残しておきます">
-    <meta name="keywords" content="Claude,本">
+    <title>Rustでホットリロードを実現する仕組みを追う | 日本のテックニュース速報</title>
+    <meta name="description" content="Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします">
+    <meta name="keywords" content="テクノロジー,ニュース,IT">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Cloudflare Registrar + R2 で個人開発アプリの公開基盤を構築した記録">
-    <meta property="og:description" content="はじめに 現在、個人開発でWebアプリを作っています。プロダクト自体は未リリースのため対象アプリに関する詳細説明は省きますが、「独自ドメイン取得〜公開基盤の構築」までを数時間で一気に進めたので、その際の手順・設定値・ハマりどころを記事として残しておきます">
+    <meta property="og:title" content="Rustでホットリロードを実現する仕組みを追う">
+    <meta property="og:description" content="Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_2166.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Cloudflare Registrar + R2 で個人開発アプリの公開基盤を構築した記録">
-    <meta name="twitter:description" content="はじめに 現在、個人開発でWebアプリを作っています。プロダクト自体は未リリースのため対象アプリに関する詳細説明は省きますが、「独自ドメイン取得〜公開基盤の構築」までを数時間で一気に進めたので、その際の手順・設定値・ハマりどころを記事として残しておきます">
+    <meta name="twitter:title" content="Rustでホットリロードを実現する仕組みを追う">
+    <meta name="twitter:description" content="Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Cloudflare Registrar + R2 で個人開発アプリの公開基盤を構築した記録",
-        "description": "はじめに 現在、個人開発でWebアプリを作っています。プロダクト自体は未リリースのため対象アプリに関する詳細説明は省きますが、「独自ドメイン取得〜公開基盤の構築」までを数時間で一気に進めたので、その際の手順・設定値・ハマりどころを記事として残しておきます",
+        "headline": "Rustでホットリロードを実現する仕組みを追う",
+        "description": "Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします",
         "author": {
             "@type": "Organization",
             "name": "Zennのトレンド"
@@ -48,8 +48,8 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-07-11T13:30:03",
-        "dateModified": "2026-07-13T19:24:53.269011",
+        "datePublished": "2026-12-18T09:40:47",
+        "dateModified": "2026-12-18T18:41:21.178544",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_2166.html"
@@ -57,7 +57,7 @@
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_2166.html",
         "articleSection": "プログラミング",
-        "keywords": ["Claude","本"]
+        "keywords": []
     }
     </script>
     
@@ -82,7 +82,7 @@
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Cloudflare Registrar + R2 で個人開発アプリの公開基盤を構築した記録",
+                "name": "Rustでホットリロードを実現する仕組みを追う",
                 "item": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_2166.html"
             }
         ]
@@ -114,41 +114,32 @@
             <ol>
                 <li><a href="../">ホーム</a></li>
                 <li><a href="../#category=プログラミング">プログラミング</a></li>
-                <li aria-current="page">Cloudflare Registrar + R2 で個人開発アプリの公開基盤を構築した記録</li>
+                <li aria-current="page">Rustでホットリロードを実現する仕組みを追う</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>Cloudflare Registrar + R2 で個人開発アプリの公開基盤を構築した記録</h1>
+                <h1>Rustでホットリロードを実現する仕組みを追う</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://zenn.dev/unsoluble_sugar/articles/a6fb2c3efd5a66" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
+                    <span class="source">出典: <a href="https://zenn.dev/uniquevision/articles/e1509097c79e8d" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
                     <span class="category">カテゴリ: プログラミング</span>
-                    <time datetime="2026-07-11T13:30:03">
-                        公開: 2026-07-11T13:30:03
+                    <time datetime="2026-12-18T09:40:47">
+                        公開: 2026-12-18T09:40:47
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約2分で読めます</span>
-                </div>
-                <div class="article-tags">
-                    <span class="tag">Claude</span>
-                    <span class="tag">本</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    はじめに
-現在、個人開発でWebアプリを作っています。プロダクト自体は未リリースのため対象アプリに関する詳細説明は省きますが、「独自ドメイン取得〜公開基盤の構築」までを数時間で一気に進めたので、その際の手順・設定値・ハマりどころを記事として残しておきます。
-!
-未リリースのプロダクトのため、本記事ではドメインを myapp.app、アセット配信用サブドメインを assets.myapp.app という仮名で表記します。
-
-作業には Claude Code（Fable 5）を活用しました。Cloudflare を使うのは今回が初めてで、ダッシュボードの画面や設定項目に馴染みがなく迷う場...
+                    Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします。 Rustでホットリロードを実現する、hot_lib_reloaderという開発用のツールが存在します。cargo-watchのような変更を検知すると自動で再コンパイルを走らせるツールとは異なり、全体を再コンパイルすることなく変更を適用できるツールになっています。「Rustでホットリロードができる」と聞くと...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://zenn.dev/unsoluble_sugar/articles/a6fb2c3efd5a66" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://zenn.dev/uniquevision/articles/e1509097c79e8d" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -171,20 +162,10 @@
                             </a>
                         </div>
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E9%96%8B%E7%99%BA&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="開発 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">開発 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで開発に関連する商品をチェック</div>
-                                    <div class="product-price">価格を確認</div>
-                                    <div class="platform-badge">Amazon</div>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=Claude&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="Claude - Amazon検索結果をAmazonで購入">
-                                <div class="product-info">
-                                    <div class="product-title">Claude - Amazon検索結果</div>
-                                    <div class="product-description">AmazonでClaudeに関連する商品をチェック</div>
+                                    <div class="product-title">技術書 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -225,16 +206,16 @@
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Zennのトレンド_9687.html">
+                    <a href="Zennのトレンド_4145.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">Markdownをpushするだけで社内資料PDFを常に最新に — WIF×Google Drive...</span>
+                        <span class="nav-title">エンジニアのLean入門ガイド ─ AIが書いたコードの正しさを、どうやって確かめる？</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Qiita_-_人気の記事_5610.html">
+                    <a href="ASCII_jp__トップ_3267.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">ollama-pythonで文章校正</span>
+                        <span class="nav-title">12.2型のコンパクトマシン！ 「mouse X2-A5A01FG-A」は移動先の仕事にちょうどいい</span>
                     </a>
                 </div>
             </div>
@@ -247,53 +228,53 @@
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_7880.html">
-                        <h3>携帯「060」番号、なぜ延期？　総務大臣が語った2つの要因</h3>
+                    <a href="ASCII_jp__トップ_6081.html">
+                        <h3>スマートリングが弱点のひとつを克服 Oura Ringがスマホなしで走行距離を推定可能に</h3>
                         <div class="related-meta">
                             <span class="category">プログラミング</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">林芳正総務大臣は閣議後記者会見で、携帯電話向け「060」番号の提供開始が延期された要因を説明した。一部の携帯電話端末が060番号を表示できず、ソフトウェアの更新が必要になっていること。加えて、通信事業...</p>
+                        <p class="related-summary">指輪型端末Oura Ringがスマホなしでも走行距離やペースを推定できるようになる。心拍数や腕の振りをもとに算出し、ジムのランニングマシンにも対応。GPSを搭載せず、ソフトウェアの更新で弱点を補った。...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_7982.html">
-                        <h3>ジブリやポケモンに着想、「宙をふわふわ飛ぶ柔らかいロボット」を慶大らが開発【動画】</h3>
-                        <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">ティンカー・ベルやミュウ、スタジオジブリのススワタリなど、アニメに登場する飛ぶキャラクターにヒントを得て、ある研究チームが浮遊するコンパニオンロボットのプロジェクトを立ち上げた。慶應義塾大学やMITメ...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_1197.html">
-                        <h3>冷水で5分の「冷やしカップヌードル」7月20日発売　開発に丸5年</h3>
-                        <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">日清食品は7月13日、冷水専用の「冷しカップヌードル」2品を発表した。お湯の代わりに、冷蔵庫で冷やした水を注いで5分待つと食べられる。発売55年目のブランド史上、初めて「熱湯禁止」をうたう商品だ。7月...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="Qiita_-_人気の記事_3887.html">
-                        <h3>きのこカンファレンス2026に参加したら40歳以上でも学びがあった</h3>
-                        <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Qiita - 人気の記事</span>
-                        </div>
-                        <p class="related-summary">こちらの記事は「Medley Summer Tech Blog Relay」の1日目の記事です。 きのこカンファレンス 初参加 「きのこカンファレンス」と聞くと、世界中のキノコの植生について語り合う生...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="Zennのトレンド_797.html">
-                        <h3>開発現場のAIセキュリティを見直す</h3>
+                    <a href="Zennのトレンド_4145.html">
+                        <h3>エンジニアのLean入門ガイド ─ AIが書いたコードの正しさを、どうやって確かめる？</h3>
                         <div class="related-meta">
                             <span class="category">プログラミング</span>
                             <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">はじめに 開発現場でAIを使うことは、当たり前になりました。 直近のチームでは、GitHubのIssue駆動開発を主軸にしました。 設計書や機能概要、受け入れ条件、テストプランをIssueに明示し、開...</p>
+                        <p class="related-summary">「Leanがすごいらしい」と聞いてLeanの公式サイトを開いたものの、数学記号や型理論の用語を見てあまりの敷居の高さにそっとタブを閉じた経験はないでしょうか。 本書は、TypeScriptやRust、...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Zennのトレンド_4506.html">
+                        <h3>AI駆動開発の認知負荷を下げるために自分がやっている工夫</h3>
+                        <div class="related-meta">
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
+                        </div>
+                        <p class="related-summary">こんにちは。今回は、AIを使ってソフトウェア開発を進める中で増え続ける「認知負荷」をどう下げているか、自分が実践している工夫や考え方について書いてみます。 この記事で想定しているのは、次のような開発現...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Zennのトレンド_5964.html">
+                        <h3>大規模言語モデル(Noetra-226B-A20)の開発：事後学習と生成の高速化</h3>
+                        <div class="related-meta">
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
+                        </div>
+                        <p class="related-summary">こんにちは、Noetraの大規模言語モデル開発部です。 Noetraでは、日本語に強く、実社会の課題解決に使える大規模言語モデル（LLM）の開発に取り組んでいます。本記事では、その取り組みの1つとして...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Zennのトレンド_3898.html">
+                        <h3>大規模言語モデル(Noetra-110B)の開発：事前学習と長いコンテキストへの対応</h3>
+                        <div class="related-meta">
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
+                        </div>
+                        <p class="related-summary">こんにちは、Noetraの大規模言語モデル開発部です。 Noetraでは、日本語に強く、実社会の課題解決に使える大規模言語モデル（LLM）の開発に取り組んでいます。Noetra-226Bの記事では、総...</p>
                     </a>
                 </article>
             </div>

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>最近のDynamoDB設計事情：single-table偏重の見直しとGSIマルチ属性キー | 日本のテックニュース速報</title>
-    <meta name="description" content="はじめに DynamoDBには長らく「できるだけ1つのテーブルにまとめろ（single-table design）」という強いベストプラクティスがありました。 しかしここ最近、現場では「本当にそうか？」という揺り戻しが起きています。 さらに昨年末（2025年11月）、AW.">
-    <meta name="keywords" content="本">
+    <title>Quarkus を GraalVM ネイティブにしたら Cloud Run の起動は何秒になったか | 日本のテックニュース速報</title>
+    <meta name="description" content="SEIYU&amp;TRIAL Advent Calendar 2026 の 18 日目の記事です。 昨日は @kawasaki_naoto さんの「廃棄ロスと利益減の板挟み！小売の値下げ判断を「最適停止問題」で数式化＆Python検証する」という記事でした。値下げのタイミングを「.">
+    <meta name="keywords" content="Python">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="最近のDynamoDB設計事情：single-table偏重の見直しとGSIマルチ属性キー">
-    <meta property="og:description" content="はじめに DynamoDBには長らく「できるだけ1つのテーブルにまとめろ（single-table design）」という強いベストプラクティスがありました。 しかしここ最近、現場では「本当にそうか？」という揺り戻しが起きています。 さらに昨年末（2025年11月）、AW.">
+    <meta property="og:title" content="Quarkus を GraalVM ネイティブにしたら Cloud Run の起動は何秒になったか">
+    <meta property="og:description" content="SEIYU&amp;TRIAL Advent Calendar 2026 の 18 日目の記事です。 昨日は @kawasaki_naoto さんの「廃棄ロスと利益減の板挟み！小売の値下げ判断を「最適停止問題」で数式化＆Python検証する」という記事でした。値下げのタイミングを「.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_4397.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="最近のDynamoDB設計事情：single-table偏重の見直しとGSIマルチ属性キー">
-    <meta name="twitter:description" content="はじめに DynamoDBには長らく「できるだけ1つのテーブルにまとめろ（single-table design）」という強いベストプラクティスがありました。 しかしここ最近、現場では「本当にそうか？」という揺り戻しが起きています。 さらに昨年末（2025年11月）、AW.">
+    <meta name="twitter:title" content="Quarkus を GraalVM ネイティブにしたら Cloud Run の起動は何秒になったか">
+    <meta name="twitter:description" content="SEIYU&amp;TRIAL Advent Calendar 2026 の 18 日目の記事です。 昨日は @kawasaki_naoto さんの「廃棄ロスと利益減の板挟み！小売の値下げ判断を「最適停止問題」で数式化＆Python検証する」という記事でした。値下げのタイミングを「.">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "最近のDynamoDB設計事情：single-table偏重の見直しとGSIマルチ属性キー",
-        "description": "はじめに DynamoDBには長らく「できるだけ1つのテーブルにまとめろ（single-table design）」という強いベストプラクティスがありました。 しかしここ最近、現場では「本当にそうか？」という揺り戻しが起きています。 さらに昨年末（2025年11月）、AW.",
+        "headline": "Quarkus を GraalVM ネイティブにしたら Cloud Run の起動は何秒になったか",
+        "description": "SEIYU&amp;TRIAL Advent Calendar 2026 の 18 日目の記事です。 昨日は @kawasaki_naoto さんの「廃棄ロスと利益減の板挟み！小売の値下げ判断を「最適停止問題」で数式化＆Python検証する」という記事でした。値下げのタイミングを「.",
         "author": {
             "@type": "Organization",
             "name": "Qiita - 人気の記事"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-07-10T00:58:58",
-        "dateModified": "2026-07-11T11:07:05.563371",
+        "datePublished": "2026-12-16T22:00:18",
+        "dateModified": "2026-12-19T04:04:50.794355",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_4397.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_4397.html",
-        "articleSection": "その他",
-        "keywords": ["本"]
+        "articleSection": "プログラミング",
+        "keywords": ["Python"]
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "その他",
-                "item": "https://toy1021.github.io/affiliate2/#category=その他"
+                "name": "プログラミング",
+                "item": "https://toy1021.github.io/affiliate2/#category=プログラミング"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "最近のDynamoDB設計事情：single-table偏重の見直しとGSIマルチ属性キー",
+                "name": "Quarkus を GraalVM ネイティブにしたら Cloud Run の起動は何秒になったか",
                 "item": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_4397.html"
             }
         ]
@@ -113,39 +113,37 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=その他">その他</a></li>
-                <li aria-current="page">最近のDynamoDB設計事情：single-table偏重の見直しとGSIマルチ属性キー</li>
+                <li><a href="../#category=プログラミング">プログラミング</a></li>
+                <li aria-current="page">Quarkus を GraalVM ネイティブにしたら Cloud Run の起動は何秒になったか</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>最近のDynamoDB設計事情：single-table偏重の見直しとGSIマルチ属性キー</h1>
+                <h1>Quarkus を GraalVM ネイティブにしたら Cloud Run の起動は何秒になったか</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://qiita.com/Suemura/items/ce4cb4290e4e711fdc98?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
-                    <span class="category">カテゴリ: その他</span>
-                    <time datetime="2026-07-10T00:58:58">
-                        公開: 2026-07-10T00:58:58
+                    <span class="source">出典: <a href="https://qiita.com/kyojinnaapyon/items/8d9f0c8e81146d324fd5?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
+                    <span class="category">カテゴリ: プログラミング</span>
+                    <time datetime="2026-12-16T22:00:18">
+                        公開: 2026-12-16T22:00:18
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約1分で読めます</span>
                 </div>
                 <div class="article-tags">
-                    <span class="tag">本</span>
+                    <span class="tag">Python</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    はじめに
-DynamoDBには長らく「できるだけ1つのテーブルにまとめろ（single-table design）」という強いベストプラクティスがありました。
-しかしここ最近、現場では「本当にそうか？」という揺り戻しが起きています。
-さらに昨年末（2025年11月）、AW...
+                    SEIYU&amp;TRIAL Advent Calendar 2026 の 18 日目の記事です。
+昨日は @kawasaki_naoto さんの「廃棄ロスと利益減の板挟み！小売の値下げ判断を「最適停止問題」で数式化＆Python検証する」という記事でした。値下げのタイミングを「...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://qiita.com/Suemura/items/ce4cb4290e4e711fdc98?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://qiita.com/kyojinnaapyon/items/8d9f0c8e81146d324fd5?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -158,10 +156,30 @@ DynamoDBには長らく「できるだけ1つのテーブルにまとめろ（si
                     <h3>記事内容に関連する商品</h3>
                     <div class="affiliate-grid">
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%9C%AC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="本 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=Python&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="Python - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">本 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで本に関連する商品をチェック</div>
+                                    <div class="product-title">Python - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでPythonに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">プログラミング - Amazon検索結果</div>
+                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">技術書 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -171,23 +189,23 @@ DynamoDBには長らく「できるだけ1つのテーブルにまとめろ（si
                 </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>その他関連のおすすめ</h3>
+                    <h3>プログラミング関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="テクノロジー - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">テクノロジー - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでテクノロジーに関連する商品をチェック</div>
+                                    <div class="product-title">プログラミング - Amazon検索結果</div>
+                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="ガジェット - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">ガジェット - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでガジェットに関連する商品をチェック</div>
+                                    <div class="product-title">技術書 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -202,16 +220,16 @@ DynamoDBには長らく「できるだけ1つのテーブルにまとめろ（si
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Qiita_-_人気の記事_9777.html">
+                    <a href="Publickey_34.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">15年前の『アジャイルサムライ』、AI時代に古びたのは&#34;作るコスト&#34;の教えだけだった</span>
+                        <span class="nav-title">GitHub、プルリクエストに画像や図、グラフなどを添付できる新機能「Pull request ar...</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Zennのトレンド_7129.html">
+                    <a href="Qiita_-_人気の記事_3418.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">Cloudflareだけで独自ドメインメールをGmailから送受信できるようになってた</span>
+                        <span class="nav-title">ヘルシープログラマで振り返るエンジニアの健康習慣</span>
                     </a>
                 </div>
             </div>
@@ -224,53 +242,53 @@ DynamoDBには長らく「できるだけ1つのテーブルにまとめろ（si
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_9037.html">
-                        <h3>2日続いた「モバイルSuica障害」、JR東日本が運賃払い戻しを発表　原因も明らかに</h3>
+                    <a href="Qiita_-_人気の記事_2264.html">
+                        <h3>Copilot のクラウドセッションに、自分の skills / custom agents を持ち込めるようになった！...</h3>
                         <div class="related-meta">
-                            <span class="category">その他</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="category">プログラミング</span>
+                            <span class="source">Qiita - 人気の記事</span>
                         </div>
-                        <p class="related-summary">JR東日本は7月10日、6月30日と7月1日に発生したモバイルSuica障害の原因と対策を発表した。障害の影響で定期券などを買えず、やむを得ずきっぷや他のICカードで支払った人には、専用フォームからの...</p>
+                        <p class="related-summary">はじめに こんにちは！１人アドカレ１８日目のロホマン シャヒンです！ この記事は、次の Advent Calendar 2026 の18日目です。 VS Code × GitHub Copilot ×...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_6421.html">
-                        <h3>自動運転車の「ハンドルなし」解禁へ？米NHTSA長官が規制見直しを示唆</h3>
+                    <a href="Zennのトレンド_410.html">
+                        <h3>Rustでホットリロードを実現する仕組みを追う</h3>
                         <div class="related-meta">
-                            <span class="category">その他</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">米国の自動車安全規制当局のトップの意向が通れば、近い将来、自動運転車にはブレーキペダルやハンドルが不要になるかもしれない。.</p>
+                        <p class="related-summary">Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そ...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_2439.html">
-                        <h3>忙しい共働き世帯へ、「時短調理家電」5選　エアフライヤーから電気鍋まで</h3>
+                    <a href="Zennのトレンド_5431.html">
+                        <h3>エンジニアのLean入門ガイド ─ AIが書いたコードの正しさを、どうやって確かめる？</h3>
                         <div class="related-meta">
-                            <span class="category">その他</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">共働きで忙しい現在の家庭では、できる限り家事の省力化を図りたい。中でも料理は毎日3食欠かせないものだけに最も負荷が大きい。そこで時短家電を使って、一気に料理の手間をなくしてしまおう。ポイントは美味しさ...</p>
+                        <p class="related-summary">「Leanがすごいらしい」と聞いてLeanの公式サイトを開いたものの、数学記号や型理論の用語を見てあまりの敷居の高さにそっとタブを閉じた経験はないでしょうか。 本書は、TypeScriptやRust、...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="気になる記になる_6228.html">
-                        <h3>【3日間限定セール】Kindleストアで集英社のマンガの半額セールがスタート ｰ 対象タイトルの全巻対象&amp;｢キャプテン翼...</h3>
+                    <a href="Zennのトレンド_4503.html">
+                        <h3>AI駆動開発の認知負荷を下げるために自分がやっている工夫</h3>
                         <div class="related-meta">
-                            <span class="category">その他</span>
-                            <span class="source">気になる、記になる…</span>
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">AmazonのKindleストアで、本日より集英社のマンガタイトルが50％オフになる3日間限定セールがスタートしました。 セールでは、商品詳細ページにKindle価格の50%分のクーポン割引が表示され...</p>
+                        <p class="related-summary">こんにちは。今回は、AIを使ってソフトウェア開発を進める中で増え続ける「認知負荷」をどう下げているか、自分が実践している工夫や考え方について書いてみます。 この記事で想定しているのは、次のような開発現...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="気になる記になる_1376.html">
-                        <h3>Insta360の新型360度アクションカメラ｢Insta360 X6｣の製品画像が流出 ｰ 小型化したデザインとカメラ...</h3>
+                    <a href="Zennのトレンド_9084.html">
+                        <h3>ECS Fargate の踏み台に移行した話</h3>
                         <div class="related-meta">
-                            <span class="category">その他</span>
-                            <span class="source">気になる、記になる…</span>
+                            <span class="category">プログラミング</span>
+                            <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">Insta360は新型360度アクションカメラ「Insta360 X6」を投入する方向で準備を進めていることが明らかになっていますが、本日、その「Insta360 X6」の製品画像が公開されました。 ...</p>
+                        <p class="related-summary">」 弊社では、アプリケーションの実行基盤として ECS をメインに使っています。ただ、踏み台のようにサービスの外側で開発や運用を支えるサーバーには、EC2 のまま残っているものがいくつかありました。 ...</p>
                     </a>
                 </article>
             </div>

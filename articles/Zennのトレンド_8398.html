@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>型の表現力はタダ: Rustのニッチ最適化を追う【第2部: MIR・LLVM IR・ASMを追う】 | 日本のテックニュース速報</title>
-    <meta name="description" content="! この記事はシリーズの第2部です。 第1部: メモリレイアウトの観察 第2部: MIR・LLVM IR・ASMを追う（本記事） 第3部: コンパイラ内部を読む 第4部: 多重ネスト・パフォーマンス・保証と注意点 はじめに こんにちは、moriです">
-    <meta name="keywords" content="本">
+    <title>Rustでホットリロードを実現する仕組みを追う | 日本のテックニュース速報</title>
+    <meta name="description" content="Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします">
+    <meta name="keywords" content="テクノロジー,ニュース,IT">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="型の表現力はタダ: Rustのニッチ最適化を追う【第2部: MIR・LLVM IR・ASMを追う】">
-    <meta property="og:description" content="! この記事はシリーズの第2部です。 第1部: メモリレイアウトの観察 第2部: MIR・LLVM IR・ASMを追う（本記事） 第3部: コンパイラ内部を読む 第4部: 多重ネスト・パフォーマンス・保証と注意点 はじめに こんにちは、moriです">
+    <meta property="og:title" content="Rustでホットリロードを実現する仕組みを追う">
+    <meta property="og:description" content="Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_8398.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="型の表現力はタダ: Rustのニッチ最適化を追う【第2部: MIR・LLVM IR・ASMを追う】">
-    <meta name="twitter:description" content="! この記事はシリーズの第2部です。 第1部: メモリレイアウトの観察 第2部: MIR・LLVM IR・ASMを追う（本記事） 第3部: コンパイラ内部を読む 第4部: 多重ネスト・パフォーマンス・保証と注意点 はじめに こんにちは、moriです">
+    <meta name="twitter:title" content="Rustでホットリロードを実現する仕組みを追う">
+    <meta name="twitter:description" content="Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "型の表現力はタダ: Rustのニッチ最適化を追う【第2部: MIR・LLVM IR・ASMを追う】",
-        "description": "! この記事はシリーズの第2部です。 第1部: メモリレイアウトの観察 第2部: MIR・LLVM IR・ASMを追う（本記事） 第3部: コンパイラ内部を読む 第4部: 多重ネスト・パフォーマンス・保証と注意点 はじめに こんにちは、moriです",
+        "headline": "Rustでホットリロードを実現する仕組みを追う",
+        "description": "Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします",
         "author": {
             "@type": "Organization",
             "name": "Zennのトレンド"
@@ -48,8 +48,8 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-06-03T08:20:00",
-        "dateModified": "2026-06-05T03:48:55.509435",
+        "datePublished": "2026-12-18T09:40:47",
+        "dateModified": "2026-12-19T16:37:53.086521",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_8398.html"
@@ -57,7 +57,7 @@
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_8398.html",
         "articleSection": "プログラミング",
-        "keywords": ["本"]
+        "keywords": []
     }
     </script>
     
@@ -82,7 +82,7 @@
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "型の表現力はタダ: Rustのニッチ最適化を追う【第2部: MIR・LLVM IR・ASMを追う】",
+                "name": "Rustでホットリロードを実現する仕組みを追う",
                 "item": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_8398.html"
             }
         ]
@@ -114,54 +114,32 @@
             <ol>
                 <li><a href="../">ホーム</a></li>
                 <li><a href="../#category=プログラミング">プログラミング</a></li>
-                <li aria-current="page">型の表現力はタダ: Rustのニッチ最適化を追う【第2部: MIR・LLVM IR・ASMを追う】</li>
+                <li aria-current="page">Rustでホットリロードを実現する仕組みを追う</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>型の表現力はタダ: Rustのニッチ最適化を追う【第2部: MIR・LLVM IR・ASMを追う】</h1>
+                <h1>Rustでホットリロードを実現する仕組みを追う</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://zenn.dev/fast/articles/28c49ba5f38dae" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
+                    <span class="source">出典: <a href="https://zenn.dev/uniquevision/articles/e1509097c79e8d" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
                     <span class="category">カテゴリ: プログラミング</span>
-                    <time datetime="2026-06-03T08:20:00">
-                        公開: 2026-06-03T08:20:00
+                    <time datetime="2026-12-18T09:40:47">
+                        公開: 2026-12-18T09:40:47
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約2分で読めます</span>
-                </div>
-                <div class="article-tags">
-                    <span class="tag">本</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    !
-この記事はシリーズの第2部です。
-
-
-第1部: メモリレイアウトの観察
-
-
-第2部: MIR・LLVM IR・ASMを追う（本記事）
-
-第3部: コンパイラ内部を読む
-
-第4部: 多重ネスト・パフォーマンス・保証と注意点
-
-
-
- はじめに
-こんにちは、moriです。
-ファスト株式会社にてRustを用いてデスクトップアプリケーション・バックエンドの開発を行なっています。
-第1部では、Option&lt;NonZeroU8&gt; が u8 と同じ1バイトになることをメモリの中身から直接観察しました。
-「サイズが同じ」ことはわかりましたが、「なぜそうなるのか」——コンパイラが型安全...
+                    Rustのコンパイル時間が長いことは周知の事実となりつつあるところですが、これはRustそのものの設計思想からくるものです。しかし実際に開発をするとなると、コンパイラの遅さは気になるところでしょう。そうなると、全体の再コンパイルを必要としないホットリロードが欲しくなってくる気がします。 Rustでホットリロードを実現する、hot_lib_reloaderという開発用のツールが存在します。cargo-watchのような変更を検知すると自動で再コンパイルを走らせるツールとは異なり、全体を再コンパイルすることなく変更を適用できるツールになっています。「Rustでホットリロードができる」と聞くと...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://zenn.dev/fast/articles/28c49ba5f38dae" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://zenn.dev/uniquevision/articles/e1509097c79e8d" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -173,16 +151,6 @@
                 <div class="affiliate-section">
                     <h3>記事内容に関連する商品</h3>
                     <div class="affiliate-grid">
-                        <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%9C%AC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="本 - Amazon検索結果をAmazonで購入">
-                                <div class="product-info">
-                                    <div class="product-title">本 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで本に関連する商品をチェック</div>
-                                    <div class="product-price">価格を確認</div>
-                                    <div class="platform-badge">Amazon</div>
-                                </div>
-                            </a>
-                        </div>
                         <div class="affiliate-item featured">
                             <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
@@ -238,16 +206,16 @@
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Zennのトレンド_862.html">
+                    <a href="Zennのトレンド_7016.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">IPAの資料で学ぶ「生成AIの情報漏洩リスク」入門</span>
+                        <span class="nav-title">エンジニアのLean入門ガイド ─ AIが書いたコードの正しさを、どうやって確かめる？</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Yahoo_ニュース・トピックス_-_IT_8466.html">
+                    <a href="Zennのトレンド_9777.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">藤田医科大病院 患者情報漏えいか</span>
+                        <span class="nav-title">Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる</span>
                     </a>
                 </div>
             </div>
@@ -260,53 +228,53 @@
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="ASCII_jp__トップ_4807.html">
-                        <h3>Swtich 2版「エルデンリング」全部入りで8月28日発売へ　新要素は550円で単品販売</h3>
+                    <a href="Zennのトレンド_3866.html">
+                        <h3>人に見せるREADMEをもっとリッチにしよう</h3>
                         <div class="related-meta">
                             <span class="category">プログラミング</span>
-                            <span class="source">ASCII.jp － トップ</span>
+                            <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">フロム・ソフトウェアはNintendo Switch 2向け「ELDEN RING Tarnished Edition（エルデンリング ターニッシュド エディション）」の発売日を8月28日に決定した。...</p>
+                        <p class="related-summary">この記事は、学生ハッカソン Advent Calendar 2026 の19日目の記事です。 READMEにはプロダクトの概要やセットアップ手順、使い方など、さまざまな情報を書きます。中でも、ハッカソ...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="ASCII_jp__トップ_4194.html">
-                        <h3>【SHANLING】自社開発の第2世代「24bit R2R DAC」を搭載した、ハイブリッドディスク対応の新たなハイエン...</h3>
+                    <a href="Zennのトレンド_4929.html">
+                        <h3>Unityでニューラルシェーディングを実装してみた</h3>
                         <div class="related-meta">
                             <span class="category">プログラミング</span>
-                            <span class="source">ASCII.jp － トップ</span>
+                            <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">【SHANLING】自社開発の第2世代「24bit R2R DAC」を搭載した、ハイブリッドディスク対応の新たなハイエンドSACDプレーヤー『SCD3. 3』を、2026年6月19日（金）より販売開始...</p>
+                        <p class="related-summary">7でNeural Texture Compression（NTC）が実験的な機能として導入されました。これをきっかけに、画像上の位置（UV）から色（RGB）を求めるニューラルネットワークをUnityで...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Qiita_-_人気の記事_7659.html">
-                        <h3>利権はなぜ生まれるのか？ ― 競争・統制・財源幻想を超えて考える“供給能力” : Pythonで学ぶ マクロ経済学入門 ...</h3>
+                    <a href="Qiita_-_人気の記事_8935.html">
+                        <h3>新人エンジニアがClaude Codeで2つのシステムを開発した体験談：うまくいったこと・つまずいたこと</h3>
                         <div class="related-meta">
                             <span class="category">プログラミング</span>
                             <span class="source">Qiita - 人気の記事</span>
                         </div>
-                        <p class="related-summary">user: 「Pythonで学ぶマクロ経済学入門」、第87回を始めましょう。まず前回の復習として、 「競争か統制か？ ― “供給能力”から読み解く日本経済の落とし穴 : Pythonで学ぶ マクロ経済...</p>
+                        <p class="related-summary">はじめに はじめまして。入社1年目のエンジニアです。Qiitaへの投稿は今回が初めてです。 この記事では、Claude Codeを使って2つのシステムを開発した体験を共有します。 プロジェクト 内容 ...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Zennのトレンド_5042.html">
-                        <h3>CUDA Programming Guide Part 1</h3>
+                    <a href="Qiita_-_人気の記事_2455.html">
+                        <h3>Copilot のクラウドセッションに、自分の skills / custom agents を持ち込めるようになった！...</h3>
                         <div class="related-meta">
                             <span class="category">プログラミング</span>
-                            <span class="source">Zennのトレンド</span>
+                            <span class="source">Qiita - 人気の記事</span>
                         </div>
-                        <p class="related-summary">はじめに 東京科学大学 博士課程の藤井です。 本記事では、GPU Programmingを行うにあたり欠かすことのできないCUDA C++ について網羅的に解説を行うシリーズ記事の第1号記事です。最終...</p>
+                        <p class="related-summary">はじめに こんにちは！１人アドカレ１８日目のロホマン シャヒンです！ この記事は、次の Advent Calendar 2026 の18日目です。 VS Code × GitHub Copilot ×...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Zennのトレンド_505.html">
-                        <h3>【失敗談】大規模開発をして残ったのは技術負債だけだった話 〜作らないことの重要性〜</h3>
+                    <a href="Qiita_-_人気の記事_1977.html">
+                        <h3>AtCoder黄色になりました</h3>
                         <div class="related-meta">
                             <span class="category">プログラミング</span>
-                            <span class="source">Zennのトレンド</span>
+                            <span class="source">Qiita - 人気の記事</span>
                         </div>
-                        <p class="related-summary">はじめに 「この機能、本当に今作る必要がありますか？」 エンジニアとして、この問いをビジネスサイドに投げかけることができているでしょうか。私はかつて、この問いを投げかけながらも、技術的なリスクを十分に...</p>
+                        <p class="related-summary">はじめに ABC486で入黄しました！ ロールバックのタイミングが噛み合わずABC487で落青してしまいましたが、一つの目標としていた入黄を達成できたので、ここでこれまでの取り組みについてまとめます。...</p>
                     </a>
                 </article>
             </div>

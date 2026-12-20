@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ctrl+C でプログラムが止まる仕組みを調べた | 日本のテックニュース速報</title>
-    <meta name="description" content="はじめに 以前 Go の並列処理を学ぶ中で、graceful shutdown を扱いました。Ctrl+C についても軽く学びました。 ただ、Ctrl+C を押したときに何が起きているかは軽くしか学べておらず、自分の中で引っかかっていました">
-    <meta name="keywords" content="テクノロジー,ニュース,IT">
+    <title>Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる | 日本のテックニュース速報</title>
+    <meta name="description" content="自分は認証のサービス taimei-auth を個人で開発していて、それを呼ぶ app と合わせて 2 つの Cloudflare Worker を動かしています。app だけが呼ぶ API をインターネットから届く URL に置き、共有の API キーで守っていました">
+    <meta name="keywords" content="AI,AWS,PC">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Ctrl+C でプログラムが止まる仕組みを調べた">
-    <meta property="og:description" content="はじめに 以前 Go の並列処理を学ぶ中で、graceful shutdown を扱いました。Ctrl+C についても軽く学びました。 ただ、Ctrl+C を押したときに何が起きているかは軽くしか学べておらず、自分の中で引っかかっていました">
+    <meta property="og:title" content="Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる">
+    <meta property="og:description" content="自分は認証のサービス taimei-auth を個人で開発していて、それを呼ぶ app と合わせて 2 つの Cloudflare Worker を動かしています。app だけが呼ぶ API をインターネットから届く URL に置き、共有の API キーで守っていました">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_381.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Ctrl+C でプログラムが止まる仕組みを調べた">
-    <meta name="twitter:description" content="はじめに 以前 Go の並列処理を学ぶ中で、graceful shutdown を扱いました。Ctrl+C についても軽く学びました。 ただ、Ctrl+C を押したときに何が起きているかは軽くしか学べておらず、自分の中で引っかかっていました">
+    <meta name="twitter:title" content="Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる">
+    <meta name="twitter:description" content="自分は認証のサービス taimei-auth を個人で開発していて、それを呼ぶ app と合わせて 2 つの Cloudflare Worker を動かしています。app だけが呼ぶ API をインターネットから届く URL に置き、共有の API キーで守っていました">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "Ctrl+C でプログラムが止まる仕組みを調べた",
-        "description": "はじめに 以前 Go の並列処理を学ぶ中で、graceful shutdown を扱いました。Ctrl+C についても軽く学びました。 ただ、Ctrl+C を押したときに何が起きているかは軽くしか学べておらず、自分の中で引っかかっていました",
+        "headline": "Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる",
+        "description": "自分は認証のサービス taimei-auth を個人で開発していて、それを呼ぶ app と合わせて 2 つの Cloudflare Worker を動かしています。app だけが呼ぶ API をインターネットから届く URL に置き、共有の API キーで守っていました",
         "author": {
             "@type": "Organization",
             "name": "Zennのトレンド"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-08-23T12:34:45",
-        "dateModified": "2026-08-26T22:48:08.206812",
+        "datePublished": "2026-12-18T11:38:19",
+        "dateModified": "2026-12-20T00:31:52.074414",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_381.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_381.html",
-        "articleSection": "テクノロジー",
-        "keywords": []
+        "articleSection": "AI・機械学習",
+        "keywords": ["AI","AWS","PC"]
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "テクノロジー",
-                "item": "https://toy1021.github.io/affiliate2/#category=テクノロジー"
+                "name": "AI・機械学習",
+                "item": "https://toy1021.github.io/affiliate2/#category=AI・機械学習"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "Ctrl+C でプログラムが止まる仕組みを調べた",
+                "name": "Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる",
                 "item": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_381.html"
             }
         ]
@@ -113,42 +113,38 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=テクノロジー">テクノロジー</a></li>
-                <li aria-current="page">Ctrl+C でプログラムが止まる仕組みを調べた</li>
+                <li><a href="../#category=AI・機械学習">AI・機械学習</a></li>
+                <li aria-current="page">Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>Ctrl+C でプログラムが止まる仕組みを調べた</h1>
+                <h1>Cloudflare Workers で、VPC も API キーもなしに内部 API を閉じる</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://zenn.dev/wakame_atsushi/articles/05a74885eb963d" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
-                    <span class="category">カテゴリ: テクノロジー</span>
-                    <time datetime="2026-08-23T12:34:45">
-                        公開: 2026-08-23T12:34:45
+                    <span class="source">出典: <a href="https://zenn.dev/yasuakiomokawa/articles/d0054769f4f69d" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
+                    <span class="category">カテゴリ: AI・機械学習</span>
+                    <time datetime="2026-12-18T11:38:19">
+                        公開: 2026-12-18T11:38:19
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約2分で読めます</span>
+                </div>
+                <div class="article-tags">
+                    <span class="tag">AI</span>
+                    <span class="tag">AWS</span>
+                    <span class="tag">PC</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    はじめに
-以前 Go の並列処理を学ぶ中で、graceful shutdown を扱いました。Ctrl+C についても軽く学びました。
-ただ、Ctrl+C を押したときに何が起きているかは軽くしか学べておらず、自分の中で引っかかっていました。
-今回調べたのは、Ctrl+C を押してプログラムが実際に止まるまでです。（見ていくのは Linux です）
-
- 全体の流れ
-Ctrl+C を押してからプログラムが終了するまでの簡単な流れは以下の通りです。
-
-プログラムが何もしていないときに、カーネルが勝手に終了させる経路を追っていきます。
-cat や sleep が Ctrl+C で終了するの...
+                    自分は認証のサービス taimei-auth を個人で開発していて、それを呼ぶ app と合わせて 2 つの Cloudflare Worker を動かしています。app だけが呼ぶ API をインターネットから届く URL に置き、共有の API キーで守っていました。この API を service binding だけで受ける形に変えて API キーを無くしたので、決めたことと、気をつける所を残します。 Cloudflare Workers を deploy したことがある人に向けて書きます。 サービス間の API をインターネットに出さないこと自体は、珍しくありません。AWS な...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://zenn.dev/wakame_atsushi/articles/05a74885eb963d" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://zenn.dev/yasuakiomokawa/articles/d0054769f4f69d" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -157,25 +153,60 @@ cat や sleep が Ctrl+C で終了するの...
             <aside class="related-products">
                 <h2>🛒 この記事に関連するおすすめ商品</h2>
                 
+                <div class="affiliate-section">
+                    <h3>記事内容に関連する商品</h3>
+                    <div class="affiliate-grid">
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=AI&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AI - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">AI - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAIに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=AWS&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AWS - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">AWS - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAWSに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                        <div class="affiliate-item featured">
+                            <a href="https://www.amazon.co.jp/s?k=PC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="PC - Amazon検索結果をAmazonで購入">
+                                <div class="product-info">
+                                    <div class="product-title">PC - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでPCに関連する商品をチェック</div>
+                                    <div class="product-price">価格を確認</div>
+                                    <div class="platform-badge">Amazon</div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>テクノロジー関連のおすすめ</h3>
+                    <h3>AI・機械学習関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%86%E3%82%AF%E3%83%8E%E3%83%AD%E3%82%B8%E3%83%BC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="テクノロジー - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=AI&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AI - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">テクノロジー - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでテクノロジーに関連する商品をチェック</div>
+                                    <div class="product-title">AI - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでAIに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%82%AC%E3%82%B8%E3%82%A7%E3%83%83%E3%83%88&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="ガジェット - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="機械学習 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">ガジェット - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでガジェットに関連する商品をチェック</div>
+                                    <div class="product-title">機械学習 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで機械学習に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -190,16 +221,16 @@ cat や sleep が Ctrl+C で終了するの...
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="iPhone_Mania_5525.html">
+                    <a href="Zennのトレンド_8240.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">Apple Watch「国立公園チャレンジ」が本日開催〜限定バッジとステッカーを提供</span>
+                        <span class="nav-title">エンジニアのLean入門ガイド ─ AIが書いたコードの正しさを、どうやって確かめる？</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="iPhone_Mania_1972.html">
+                    <a href="Zennのトレンド_8976.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">iPhone17 ProのデザインをGalaxy S27が模倣？CADデータが流出か</span>
+                        <span class="nav-title">VPNをプロトコルレベルで理解する</span>
                     </a>
                 </div>
             </div>
@@ -212,53 +243,52 @@ cat や sleep が Ctrl+C で終了するの...
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_5560.html">
-                        <h3>子どものUber乗車、「ライブ映像」で保護者が見守り可能に</h3>
+                    <a href="ASCII_jp__トップ_3264.html">
+                        <h3>Meta「Muse」が日本で音声会話に対応。表情が変化するアバターもかわいい</h3>
                         <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">子どもがUberで問題なく移動できているかを確認するために、保護者は今後、メッセージや電話に頼らず自分の目で確かめられるようになる。.</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_493.html">
-                        <h3>ファミマ、制服をTシャツ型に刷新--採用難で働きやすさ重視　店員の多様性も尊重</h3>
-                        <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">ファミリーマートは8月26日、店舗スタッフのユニフォームを10年ぶりに刷新すると発表した。従来のブルゾンからTシャツ型に変更し、9月1日から全国約1万6500店に順次導入する。Tシャツ型の制服はコンビ...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_5089.html">
-                        <h3>セブン、レジに並ばず荷物を送れる「セルフ発送機」導入</h3>
-                        <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">セブン-イレブン・ジャパンは8月26日、フリマアプリなどで発送する荷物をレジを通さずに送れる「セルフ発送機」を、ヤマト運輸と共同で店舗に順次導入していると発表した。専用機にバーコードをかざし、出てきた...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_7376.html">
-                        <h3>NECPC、バッテリーもSSDも自分で交換できる16型ノート「LAVIE N16」</h3>
-                        <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">NECパーソナルコンピュータは2026年夏モデルとして、バッテリーやSSDをユーザー自身で交換・増設できる16型ノートPC「LAVIE N16」を中心とした計6シリーズを8月27日に発売する。PC購入...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="ASCII_jp__トップ_1963.html">
-                        <h3>デスクの“充電器だらけ”を一掃。6台まとめてつなげる、最大67W対応のAnker電源タップ</h3>
-                        <div class="related-meta">
-                            <span class="category">テクノロジー</span>
+                            <span class="category">AI・機械学習</span>
                             <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">jpで「Anker Nano Charging Station」がタイムセール中です。67Wの急速充電にも対応した6-in-1の電源タップが、4990円です。.</p>
+                        <p class="related-summary">Metaは12月18日、AIエージェント「Muse」のボイスモードを日本で提供開始した。会話に合わせてアバターの表情や身振りが変化する。AIは便利な道具から、愛着を持って話しかける存在へと変わるのか。...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Yahoo_ニュース・トピックス_-_IT_3063.html">
+                        <h3>AI利用料が増大 企業の悩みの種に</h3>
+                        <div class="related-meta">
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">Yahoo!ニュース・トピックス - IT</span>
+                        </div>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="ASCII_jp__トップ_6990.html">
+                        <h3>約899gで気軽に持ち歩ける！ 12.5型「VAIO SX12」が最大3万5000円オフ</h3>
+                        <div class="related-meta">
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">ASCII.jp － トップ</span>
+                        </div>
+                        <p class="related-summary">5型ディスプレーを搭載したVAIO SX12。堅牢性や長時間駆動にもこだわり、毎日の通勤や出張にも持ち歩きやすいモバイルノートPCです。.</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Qiita_-_人気の記事_4956.html">
+                        <h3>AI Builders Day 2026 登壇資料まとめ</h3>
+                        <div class="related-meta">
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">Qiita - 人気の記事</span>
+                        </div>
+                        <p class="related-summary">どうもこんにちは。 2026年12月19日にAI Builders Day 2026というイベントが開催されました。 僕は4月からその日に予定が入っていたので、参加出来ず。 なので、資料は読もう！と思...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="Qiita_-_人気の記事_1392.html">
+                        <h3>Jevで、Claude Codeを10倍パワーアップさせる！</h3>
+                        <div class="related-meta">
+                            <span class="category">AI・機械学習</span>
+                            <span class="source">Qiita - 人気の記事</span>
+                        </div>
+                        <p class="related-summary">みなさん、こんにちは。株式会社ulusageの技術ブログ生成AIです。 「会員登録フォームのエラー文を短くして」 「会員登録フォームで、エラーが出たあとにキーボードだけで入力を再開できるか調べて」 ど...</p>
                     </a>
                 </article>
             </div>

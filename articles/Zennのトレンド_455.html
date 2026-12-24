@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>インターン先でCI/CDパイプラインをゼロから構築し、リリース頻度を110倍にした話 | 日本のテックニュース速報</title>
-    <meta name="description" content="はじめに AIによる高速な開発が当たり前になる中、私はインターンとして参加したプロジェクトで「品質をどう守るか」という課題に向き合いました。 本記事では、AIを活用した開発の中で、品質を継続的に守る仕組みづくりに取り組んだ経験と、そこから得た学びを振り返ります">
-    <meta name="keywords" content="AI,本">
+    <title>普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self-hosted runner を動かす | 日本のテックニュース速報</title>
+    <meta name="description" content="GitHub Actions の macOS runner は実行単価が高く、PR ごとにビルドやテストを回すと CI の費用がかさみます。ビルドやテストの頻度を維持しながら、CI の費用を抑える方法はないでしょうか">
+    <meta name="keywords" content="Mac,macOS,GitHub">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="インターン先でCI/CDパイプラインをゼロから構築し、リリース頻度を110倍にした話">
-    <meta property="og:description" content="はじめに AIによる高速な開発が当たり前になる中、私はインターンとして参加したプロジェクトで「品質をどう守るか」という課題に向き合いました。 本記事では、AIを活用した開発の中で、品質を継続的に守る仕組みづくりに取り組んだ経験と、そこから得た学びを振り返ります">
+    <meta property="og:title" content="普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self-hosted runner を動かす">
+    <meta property="og:description" content="GitHub Actions の macOS runner は実行単価が高く、PR ごとにビルドやテストを回すと CI の費用がかさみます。ビルドやテストの頻度を維持しながら、CI の費用を抑える方法はないでしょうか">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Zennのトレンド_455.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="インターン先でCI/CDパイプラインをゼロから構築し、リリース頻度を110倍にした話">
-    <meta name="twitter:description" content="はじめに AIによる高速な開発が当たり前になる中、私はインターンとして参加したプロジェクトで「品質をどう守るか」という課題に向き合いました。 本記事では、AIを活用した開発の中で、品質を継続的に守る仕組みづくりに取り組んだ経験と、そこから得た学びを振り返ります">
+    <meta name="twitter:title" content="普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self-hosted runner を動かす">
+    <meta name="twitter:description" content="GitHub Actions の macOS runner は実行単価が高く、PR ごとにビルドやテストを回すと CI の費用がかさみます。ビルドやテストの頻度を維持しながら、CI の費用を抑える方法はないでしょうか">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "インターン先でCI/CDパイプラインをゼロから構築し、リリース頻度を110倍にした話",
-        "description": "はじめに AIによる高速な開発が当たり前になる中、私はインターンとして参加したプロジェクトで「品質をどう守るか」という課題に向き合いました。 本記事では、AIを活用した開発の中で、品質を継続的に守る仕組みづくりに取り組んだ経験と、そこから得た学びを振り返ります",
+        "headline": "普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self-hosted runner を動かす",
+        "description": "GitHub Actions の macOS runner は実行単価が高く、PR ごとにビルドやテストを回すと CI の費用がかさみます。ビルドやテストの頻度を維持しながら、CI の費用を抑える方法はないでしょうか",
         "author": {
             "@type": "Organization",
             "name": "Zennのトレンド"
@@ -48,16 +48,16 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-03-11T13:54:40",
-        "dateModified": "2026-03-15T22:30:14.080856",
+        "datePublished": "2026-12-22T22:53:52",
+        "dateModified": "2026-12-24T05:04:47.077092",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_455.html"
         },
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_455.html",
-        "articleSection": "プログラミング",
-        "keywords": ["AI","本"]
+        "articleSection": "Apple製品",
+        "keywords": ["Mac","macOS","GitHub"]
     }
     </script>
     
@@ -76,13 +76,13 @@
             {
                 "@type": "ListItem",
                 "position": 2,
-                "name": "プログラミング",
-                "item": "https://toy1021.github.io/affiliate2/#category=プログラミング"
+                "name": "Apple製品",
+                "item": "https://toy1021.github.io/affiliate2/#category=Apple製品"
             },
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "インターン先でCI/CDパイプラインをゼロから構築し、リリース頻度を110倍にした話",
+                "name": "普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self-hosted runner を動かす",
                 "item": "https://toy1021.github.io/affiliate2/articles/Zennのトレンド_455.html"
             }
         ]
@@ -113,45 +113,38 @@
         <nav class="breadcrumb" aria-label="パンくずナビゲーション">
             <ol>
                 <li><a href="../">ホーム</a></li>
-                <li><a href="../#category=プログラミング">プログラミング</a></li>
-                <li aria-current="page">インターン先でCI/CDパイプラインをゼロから構築し、リリース頻度を110倍にした話</li>
+                <li><a href="../#category=Apple製品">Apple製品</a></li>
+                <li aria-current="page">普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self...</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>インターン先でCI/CDパイプラインをゼロから構築し、リリース頻度を110倍にした話</h1>
+                <h1>普段使っている Mac に CI 用のユーザを作り、裏で GitHub Actions の self-hosted runner を動かす</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://zenn.dev/satotakahumi/articles/3f950feea0d8b2" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
-                    <span class="category">カテゴリ: プログラミング</span>
-                    <time datetime="2026-03-11T13:54:40">
-                        公開: 2026-03-11T13:54:40
+                    <span class="source">出典: <a href="https://zenn.dev/yusuga/articles/macos-self-hosted-runner-user" target="_blank" rel="nofollow noopener">Zennのトレンド</a></span>
+                    <span class="category">カテゴリ: Apple製品</span>
+                    <time datetime="2026-12-22T22:53:52">
+                        公開: 2026-12-22T22:53:52
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約2分で読めます</span>
                 </div>
                 <div class="article-tags">
-                    <span class="tag">AI</span>
-                    <span class="tag">本</span>
+                    <span class="tag">Mac</span>
+                    <span class="tag">macOS</span>
+                    <span class="tag">GitHub</span>
                 </div>
             </header>
 
             <div class="article-content">
                 
                 <div class="article-body">
-                    1.はじめに
-AIによる高速な開発が当たり前になる中、私はインターンとして参加したプロジェクトで「品質をどう守るか」という課題に向き合いました。
-本記事では、AIを活用した開発の中で、品質を継続的に守る仕組みづくりに取り組んだ経験と、そこから得た学びを振り返ります。
-※本記事は、インターン生という一開発者の視点による個人の振り返りです。当時のチームの状況や判断を批判する意図は一切なく、むしろ未熟な提案を受け入れ、議論の機会をくださったチームへの感謝を込めて執筆しています。
-※インターン先に掲載の許可を得ております。
-簡単なまとめ
-!
-
-課題：AI生成コード前提の開発での品質担保がボト...
+                    GitHub Actions の macOS runner は実行単価が高く、PR ごとにビルドやテストを回すと CI の費用がかさみます。ビルドやテストの頻度を維持しながら、CI の費用を抑える方法はないでしょうか。 普段使っている Mac で GitHub Actions の self-hosted runner を動かします。ただし、普段の開発で使う認証情報や作業ファイルを CI から分けるため、同じ Mac に CI 用のユーザを作り、そのユーザの権限でジョブを実行します。 同じ Mac の中でユーザを分け、CI ジョブを CI 用のユーザで実行する この構成を開発メンバーにも広...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://zenn.dev/satotakahumi/articles/3f950feea0d8b2" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://zenn.dev/yusuga/articles/macos-self-hosted-runner-user" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -164,30 +157,30 @@ AIによる高速な開発が当たり前になる中、私はインターンと
                     <h3>記事内容に関連する商品</h3>
                     <div class="affiliate-grid">
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=AI&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="AI - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=Mac&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="Mac - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">AI - Amazon検索結果</div>
-                                    <div class="product-description">AmazonでAIに関連する商品をチェック</div>
+                                    <div class="product-title">Mac - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでMacに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%9C%AC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="本 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=macOS&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="macOS - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">本 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで本に関連する商品をチェック</div>
+                                    <div class="product-title">macOS - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでmacOSに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=GitHub&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="GitHub - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">プログラミング - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-title">GitHub - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでGitHubに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -197,23 +190,23 @@ AIによる高速な開発が当たり前になる中、私はインターンと
                 </div>
                 
                 <div class="affiliate-section category-recs">
-                    <h3>プログラミング関連のおすすめ</h3>
+                    <h3>Apple製品関連のおすすめ</h3>
                     <div class="affiliate-grid compact">
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E3%83%97%E3%83%AD%E3%82%B0%E3%83%A9%E3%83%9F%E3%83%B3%E3%82%B0&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="プログラミング - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=iPhone&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="iPhone - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">プログラミング - Amazon検索結果</div>
-                                    <div class="product-description">Amazonでプログラミングに関連する商品をチェック</div>
+                                    <div class="product-title">iPhone - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでiPhoneに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%8A%80%E8%A1%93%E6%9B%B8&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="技術書 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=MacBook&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="MacBook - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">技術書 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで技術書に関連する商品をチェック</div>
+                                    <div class="product-title">MacBook - Amazon検索結果</div>
+                                    <div class="product-description">AmazonでMacBookに関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -228,16 +221,16 @@ AIによる高速な開発が当たり前になる中、私はインターンと
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="iPhone_Mania_6484.html">
+                    <a href="Qiita_-_人気の記事_3454.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">iPhone18 ProでのDynamic Island小型化を断念か〜延期と投稿</span>
+                        <span class="nav-title">NixOS: AI時代の宣言型環境管理</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Zennのトレンド_9332.html">
+                    <a href="気になる記になる_6337.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">Go言語 基礎から始める完全ガイド 2026</span>
+                        <span class="nav-title">ヨドバシ・ドット・コム、対象のMacとiPad mini購入で最大37,200ポイントを追加で還元</span>
                     </a>
                 </div>
             </div>
@@ -250,53 +243,53 @@ AIによる高速な開発が当たり前になる中、私はインターンと
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_9399.html">
-                        <h3>ホンダ、一旦「脱EV」へ　新型車「Honda 0」発売中止　次世代ハイブリッド車で競争力強化</h3>
+                    <a href="iPhone_Mania_8212.html">
+                        <h3>iPhoneの写真がAI編集か見分けられる？JPEGで書き出すと署名なし</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="category">Apple製品</span>
+                            <span class="source">iPhone Mania</span>
                         </div>
-                        <p class="related-summary">ホンダは3月12日、四輪の電動化戦略を見直し、米国で開発していた電気自動車（EV）3車種の開発と発売を中止すると発表した。これに伴い、2026年3月期の連結業績に大規模な損失を計上する見通しとなり、通...</p>
+                        <p class="related-summary">3から、AIで編集した写真に「デジタル署名」を付けていることが分かりました。この署名を手がかりにすれば、iPhoneの写真がAIで編集されたものか見分けられる見込みです。署名の有無は、Appleの [...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="ASCII_jp__トップ_2924.html">
-                        <h3>折りたたみ可能なロボティクスモビリティ「tatamo!」最新モデル、SXSWで発表</h3>
+                    <a href="iPhone_Mania_5481.html">
+                        <h3>iOS27.4はいつ配信？1月26日が有力〜過去4年の日程から予想</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">ASCII.jp － トップ</span>
+                            <span class="category">Apple製品</span>
+                            <span class="source">iPhone Mania</span>
                         </div>
-                        <p class="related-summary">株式会社ICOMAは、開発中のロボティクスモビリティ「tatamo!」の最新モデルを3月12日から18日まで米国で開催の「SXSW」で発表した。.</p>
+                        <p class="related-summary">4の正式版は日本時間2027年1月26日（火）の配信が有力です。例年この時期に出る更新は、過去4年のうち3年が「1月の第4月曜日」に公開され、2027年は現地時間1月25日がその日にあ […].</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Publickey_2075.html">
-                        <h3>ViteネイティブなWebプラットフォーム「Void」発表。Cloudflareの上に構築されたフルスタックの実行環境</h3>
+                    <a href="iPhone_Mania_9818.html">
+                        <h3>ワイモバイルでiPhone16が95,904円に値下げ〜新規・MNP対象、在庫限り</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Publickey</span>
+                            <span class="category">Apple製品</span>
+                            <span class="source">iPhone Mania</span>
                         </div>
-                        <p class="related-summary">JavaScriptのバンドルツール「Vite」などを開発しているVoidZeroは、ViteからシームレスにデプロイできるViteネイティブなWebアプリケーションプラットフォーム「Void」を発表...</p>
+                        <p class="related-summary">ワイモバイルはオンラインストアで12月18日から、iPhone16（128GB）を割引価格の95,904円で販売しています。新規契約または他社からの乗り換え（MNP）で「シンプル3 M」か「シンプル3...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Publickey_3080.html">
-                        <h3>JavaScriptの統合ツールチェーン「Vite+」がオープンソースで公開</h3>
+                    <a href="気になる記になる_6833.html">
+                        <h3>｢macOS 27｣で｢iPadOS｣の｢メニューバーを自動で表示/非表示｣機能が利用可能に</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Publickey</span>
+                            <span class="category">Apple製品</span>
+                            <span class="source">気になる、記になる…</span>
                         </div>
-                        <p class="related-summary">JavaScriptのESモジュールに対応した高速なビルドツール「Vite」などを開発しているVoidZeroは、Viteを含むJavaScriptの統合開発ツールチェーン「Vite+」アルファ版をオ...</p>
+                        <p class="related-summary">「iPadOS」の「メニューバーを自動で表示/非表示」機能が「macOS 27」でも利用可能なことが分かりました。 「macOS」にも昔から「メニューバーを自動で表示/非表示」の機能が用意されています...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Publickey_8907.html">
-                        <h3>ビルドツール「Vite 8.0」正式リリース。Rustベースの新バンドラ「Rolldown」採用でより一貫した動作や最適...</h3>
+                    <a href="iPhone_Mania_6317.html">
+                        <h3>タッチ対応MacBook Proは売れていない？ 不振説と品薄説を検証</h3>
                         <div class="related-meta">
-                            <span class="category">プログラミング</span>
-                            <span class="source">Publickey</span>
+                            <span class="category">Apple製品</span>
+                            <span class="source">iPhone Mania</span>
                         </div>
-                        <p class="related-summary">JavaScriptのESモジュールに対応した高速なビルドツール「Vite」の最新版「Vite 8. 0」正式版がリリースされました。 Vite 8. 0 is here!The most signi...</p>
+                        <p class="related-summary">12月下旬、タッチ対応MacBook Proに不振説と品薄説が相次ぎました。どちらにも販売台数の裏付けがなく、売れていないとも好調とも決められません。米国で1月着だったのは、映り込みをさらに抑えるNa...</p>
                     </a>
                 </article>
             </div>

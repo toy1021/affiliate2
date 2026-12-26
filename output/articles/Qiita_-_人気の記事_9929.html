@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>[Frontend Performance - Part 11] State設計最適化：無駄な再レンダリングを防ぐアーキテクチャ | 日本のテックニュース速報</title>
-    <meta name="description" content="📝 注意 本記事はAIの補助を受けて編集しています。 内容は大規模Webアプリケーションの実務経験に基づいています。 📚 目次 1. 問題提起：なぜコードはきれいなのにUIが遅いのか？ 2. 「State Boundaries」 – stateの影響範囲を意識.">
+    <title>AIエージェントにインフラの構築・運用を安全に任せる手順：ExastroのAIアシスタントとAnsibleで実行前・実行中・実行後の統制を確かめる | 日本のテックニュース速報</title>
+    <meta name="description" content="本記事について 対象読者は、次のような方です。 AIエージェントにインフラの構築・運用を任せたいが、任せた変更を後から説明できるかが不安で、任せる範囲を広げられずに困っている方 インフラの変更の記録が、会話やスクリプト、手元のメモに散らばっていて、追うのに時間がかかって.">
     <meta name="keywords" content="AI,本">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="[Frontend Performance - Part 11] State設計最適化：無駄な再レンダリングを防ぐアーキテクチャ">
-    <meta property="og:description" content="📝 注意 本記事はAIの補助を受けて編集しています。 内容は大規模Webアプリケーションの実務経験に基づいています。 📚 目次 1. 問題提起：なぜコードはきれいなのにUIが遅いのか？ 2. 「State Boundaries」 – stateの影響範囲を意識.">
+    <meta property="og:title" content="AIエージェントにインフラの構築・運用を安全に任せる手順：ExastroのAIアシスタントとAnsibleで実行前・実行中・実行後の統制を確かめる">
+    <meta property="og:description" content="本記事について 対象読者は、次のような方です。 AIエージェントにインフラの構築・運用を任せたいが、任せた変更を後から説明できるかが不安で、任せる範囲を広げられずに困っている方 インフラの変更の記録が、会話やスクリプト、手元のメモに散らばっていて、追うのに時間がかかって.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_9929.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="[Frontend Performance - Part 11] State設計最適化：無駄な再レンダリングを防ぐアーキテクチャ">
-    <meta name="twitter:description" content="📝 注意 本記事はAIの補助を受けて編集しています。 内容は大規模Webアプリケーションの実務経験に基づいています。 📚 目次 1. 問題提起：なぜコードはきれいなのにUIが遅いのか？ 2. 「State Boundaries」 – stateの影響範囲を意識.">
+    <meta name="twitter:title" content="AIエージェントにインフラの構築・運用を安全に任せる手順：ExastroのAIアシスタントとAnsibleで実行前・実行中・実行後の統制を確かめる">
+    <meta name="twitter:description" content="本記事について 対象読者は、次のような方です。 AIエージェントにインフラの構築・運用を任せたいが、任せた変更を後から説明できるかが不安で、任せる範囲を広げられずに困っている方 インフラの変更の記録が、会話やスクリプト、手元のメモに散らばっていて、追うのに時間がかかって.">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "[Frontend Performance - Part 11] State設計最適化：無駄な再レンダリングを防ぐアーキテクチャ",
-        "description": "📝 注意 本記事はAIの補助を受けて編集しています。 内容は大規模Webアプリケーションの実務経験に基づいています。 📚 目次 1. 問題提起：なぜコードはきれいなのにUIが遅いのか？ 2. 「State Boundaries」 – stateの影響範囲を意識.",
+        "headline": "AIエージェントにインフラの構築・運用を安全に任せる手順：ExastroのAIアシスタントとAnsibleで実行前・実行中・実行後の統制を確かめる",
+        "description": "本記事について 対象読者は、次のような方です。 AIエージェントにインフラの構築・運用を任せたいが、任せた変更を後から説明できるかが不安で、任せる範囲を広げられずに困っている方 インフラの変更の記録が、会話やスクリプト、手元のメモに散らばっていて、追うのに時間がかかって.",
         "author": {
             "@type": "Organization",
             "name": "Qiita - 人気の記事"
@@ -48,8 +48,8 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-05-05T09:00:39",
-        "dateModified": "2026-05-07T19:44:51.868419",
+        "datePublished": "2026-12-25T06:35:30",
+        "dateModified": "2026-12-26T04:50:00.814951",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_9929.html"
@@ -82,7 +82,7 @@
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "[Frontend Performance - Part 11] State設計最適化：無駄な再レンダリングを防ぐアーキテクチャ",
+                "name": "AIエージェントにインフラの構築・運用を安全に任せる手順：ExastroのAIアシスタントとAnsibleで実行前・実行中・実行後の統制を確かめる",
                 "item": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_9929.html"
             }
         ]
@@ -114,19 +114,19 @@
             <ol>
                 <li><a href="../">ホーム</a></li>
                 <li><a href="../#category=AI・機械学習">AI・機械学習</a></li>
-                <li aria-current="page">[Frontend Performance - Part 11] State設計最適化：無駄な再レン...</li>
+                <li aria-current="page">AIエージェントにインフラの構築・運用を安全に任せる手順：ExastroのAIアシスタントとAnsi...</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>[Frontend Performance - Part 11] State設計最適化：無駄な再レンダリングを防ぐアーキテクチャ</h1>
+                <h1>AIエージェントにインフラの構築・運用を安全に任せる手順：ExastroのAIアシスタントとAnsibleで実行前・実行中・実行後の統制を確かめる</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://qiita.com/tuanphan/items/5a8343dba7aa604f0a5b?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
+                    <span class="source">出典: <a href="https://qiita.com/Exastro-community/items/9cb749ebbb94cb30c68b?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
                     <span class="category">カテゴリ: AI・機械学習</span>
-                    <time datetime="2026-05-05T09:00:39">
-                        公開: 2026-05-05T09:00:39
+                    <time datetime="2026-12-25T06:35:30">
+                        公開: 2026-12-25T06:35:30
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約1分で読めます</span>
                 </div>
@@ -139,18 +139,15 @@
             <div class="article-content">
                 
                 <div class="article-body">
-                    📝 注意
-本記事はAIの補助を受けて編集しています。
-内容は大規模Webアプリケーションの実務経験に基づいています。
+                    本記事について
+対象読者は、次のような方です。
 
-📚 目次
-
-1. 問題提起：なぜコードはきれいなのにUIが遅いのか？
-2. 「State Boundaries」 – stateの影響範囲を意識...
+AIエージェントにインフラの構築・運用を任せたいが、任せた変更を後から説明できるかが不安で、任せる範囲を広げられずに困っている方
+インフラの変更の記録が、会話やスクリプト、手元のメモに散らばっていて、追うのに時間がかかって...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://qiita.com/tuanphan/items/5a8343dba7aa604f0a5b?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://qiita.com/Exastro-community/items/9cb749ebbb94cb30c68b?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -173,20 +170,20 @@
                             </a>
                         </div>
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%9C%AC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="本 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="機械学習 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">本 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで本に関連する商品をチェック</div>
+                                    <div class="product-title">機械学習 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで機械学習に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
                             </a>
                         </div>
                         <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=%E6%A9%9F%E6%A2%B0%E5%AD%A6%E7%BF%92&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="機械学習 - Amazon検索結果をAmazonで購入">
+                            <a href="https://www.amazon.co.jp/s?k=%E6%9C%AC&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="本 - Amazon検索結果をAmazonで購入">
                                 <div class="product-info">
-                                    <div class="product-title">機械学習 - Amazon検索結果</div>
-                                    <div class="product-description">Amazonで機械学習に関連する商品をチェック</div>
+                                    <div class="product-title">本 - Amazon検索結果</div>
+                                    <div class="product-description">Amazonで本に関連する商品をチェック</div>
                                     <div class="product-price">価格を確認</div>
                                     <div class="platform-badge">Amazon</div>
                                 </div>
@@ -227,16 +224,16 @@
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Yahoo_ニュース・トピックス_-_IT_3605.html">
+                    <a href="iPhone_Mania_9321.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">裁判官「口コミ」サイト 中傷も</span>
+                        <span class="nav-title">iPhoneのバッテリーは80%未満で交換すべき？77%の実機で検証</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Yahoo_ニュース・トピックス_-_IT_7019.html">
+                    <a href="Zennのトレンド_441.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">「読書通帳」図書館が導入する訳</span>
+                        <span class="nav-title">モンスト DB の Aurora 移行奮闘記</span>
                     </a>
                 </div>
             </div>
@@ -249,53 +246,52 @@
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_3151.html">
-                        <h3>ChatGPTはなぜ「ゴブリン」に執着したのか　OpenAIが明かした不具合の正体</h3>
+                    <a href="ASCII_jp__トップ_2140.html">
+                        <h3>32GBメモリー＋1TB SSD搭載のVAIO F16が22万円切り！ 好評のアウトレット特選セールに2モデル追加</h3>
                         <div class="related-meta">
                             <span class="category">AI・機械学習</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">「ChatGPT」は、妙なほどゴブリンに執着していた。開発元のOpenAIが原因を調べて修正に乗り出すほどだった。.</p>
+                        <p class="related-summary">VAIOストアで開催中の「アウトレット特選セール」に、12月24日から「VAIO S13」と「VAIO F16」の2モデルが追加された。いずれもCore 7 150Uと1TB SSDを搭載した新品で、...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_6456.html">
-                        <h3>HDRディスプレイグラス「RayNeo Air 4 Pro」レビュー：XREALやVITUREと比べて見えた差</h3>
+                    <a href="ASCII_jp__トップ_1264.html">
+                        <h3>株式会社HelloCloud、プロンプトを保存しないLLM推論API「ZDR router」で、日本語の思考モデル「LL...</h3>
                         <div class="related-meta">
                             <span class="category">AI・機械学習</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">TCLの最新ディスプレイグラス「RayNeo Air 4 Pro」のレビューをお届けする。.</p>
+                        <p class="related-summary">株式会社HelloCloud、プロンプトを保存しないLLM推論API「ZDR router」で、日本語の思考モデル「LLM-jp-4. 2 8B Thinking」を国内最速で提供開始.</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_2061.html">
-                        <h3>「OpenAI製スマホ」、2028年までに3000万台出荷の予測</h3>
+                    <a href="ASCII_jp__トップ_6213.html">
+                        <h3>【フィジカルAI】【次世代ロボット】医療画像・産業検査・ロボットの「リアルタイムAI処理」を実現！ホストからセンサー入力...</h3>
                         <div class="related-meta">
                             <span class="category">AI・機械学習</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">OpenAIは2027～2028年にかけて、AIに特化したスマートフォンを数千万台規模で製造する可能性があるという。.</p>
+                        <p class="related-summary">【フィジカルAI】【次世代ロボット】医療画像・産業検査・ロボットの「リアルタイムAI処理」を実現！ホストからセンサー入力まで一貫して支える製品群、「NVIDIA Holoscanエコシステム」.</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_3412.html">
-                        <h3>Amazon、自社配送網を他社に開放　物流版AWS実現へ</h3>
+                    <a href="Zennのトレンド_4276.html">
+                        <h3>AI時代のエンジニアのキャリアを考える: 計算をやめた人間は、何をするようになったか</h3>
                         <div class="related-meta">
                             <span class="category">AI・機械学習</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="source">Zennのトレンド</span>
                         </div>
-                        <p class="related-summary">Amazonは現地時間5月4日、自社の物流ネットワークを他の企業に開放する「Amazon Supply Chain Services（ASCS）」を発表した。貨物輸送、流通・在庫保管、フルフィルメント...</p>
+                        <p class="related-summary">この記事は Deep Groove Product &amp; Tech アドベントカレンダー 2026 の25日目、最終日の記事です。 AI がコードを書くようになったいま、エンジニアはどんなキャリアを描け...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_2629.html">
-                        <h3>Anthropic、「Claude」の利用上限引き上げ　Space XのGPU資源活用で</h3>
+                    <a href="Yahoo_ニュース・トピックス_-_IT_930.html">
+                        <h3>経産省がサカナAIに最大220億円</h3>
                         <div class="related-meta">
                             <span class="category">AI・機械学習</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
+                            <span class="source">Yahoo!ニュース・トピックス - IT</span>
                         </div>
-                        <p class="related-summary">Anthropicは5月6日、AIチャットサービス「Claude」の利用上限を引き上げると発表した。SpaceXが保有するAIスーパーコンピュータ「Colossus 1」の計算能力を利用し、Claud...</p>
                     </a>
                 </article>
             </div>

@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>備忘録：Next.js App RouterでServer Actions方式とAPI方式をどう使い分けるか。判断基準と選定フローを整理する | 日本のテックニュース速報</title>
-    <meta name="description" content="jsのApp Routerでデータ登録や更新を実装するとき、選択肢が主に2つあります。 Server Actions方式: ReactコンポーネントからServer Functionを呼び出す API方式: route.">
-    <meta name="keywords" content="React">
+    <title>Next.jsのRoute Handlerを使ってQiita APIキーをクライアントに公開しない構成に変更してみた | 日本のテックニュース速報</title>
+    <meta name="description" content="jsのSSR/SSGについて学習するため、以下の教材をもとに、QiitaとmicroCMSの記事を一覧表示するTech Blogを作成しました。 今回は、教材の最後にある発展課題に取り組んだので、私の場合の実装内容についてまとめます。 発展課題.">
+    <meta name="keywords" content="テクノロジー,ニュース,IT">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="備忘録：Next.js App RouterでServer Actions方式とAPI方式をどう使い分けるか。判断基準と選定フローを整理する">
-    <meta property="og:description" content="jsのApp Routerでデータ登録や更新を実装するとき、選択肢が主に2つあります。 Server Actions方式: ReactコンポーネントからServer Functionを呼び出す API方式: route.">
+    <meta property="og:title" content="Next.jsのRoute Handlerを使ってQiita APIキーをクライアントに公開しない構成に変更してみた">
+    <meta property="og:description" content="jsのSSR/SSGについて学習するため、以下の教材をもとに、QiitaとmicroCMSの記事を一覧表示するTech Blogを作成しました。 今回は、教材の最後にある発展課題に取り組んだので、私の場合の実装内容についてまとめます。 発展課題.">
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_1634.html">
     <meta property="og:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
@@ -17,8 +17,8 @@
     
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="備忘録：Next.js App RouterでServer Actions方式とAPI方式をどう使い分けるか。判断基準と選定フローを整理する">
-    <meta name="twitter:description" content="jsのApp Routerでデータ登録や更新を実装するとき、選択肢が主に2つあります。 Server Actions方式: ReactコンポーネントからServer Functionを呼び出す API方式: route.">
+    <meta name="twitter:title" content="Next.jsのRoute Handlerを使ってQiita APIキーをクライアントに公開しない構成に変更してみた">
+    <meta name="twitter:description" content="jsのSSR/SSGについて学習するため、以下の教材をもとに、QiitaとmicroCMSの記事を一覧表示するTech Blogを作成しました。 今回は、教材の最後にある発展課題に取り組んだので、私の場合の実装内容についてまとめます。 発展課題.">
     <meta name="twitter:image" content="https://toy1021.github.io/affiliate2/og-image.svg">
     
     <!-- Canonical URL -->
@@ -34,8 +34,8 @@
     {
         "@context": "https://schema.org",
         "@type": "Article",
-        "headline": "備忘録：Next.js App RouterでServer Actions方式とAPI方式をどう使い分けるか。判断基準と選定フローを整理する",
-        "description": "jsのApp Routerでデータ登録や更新を実装するとき、選択肢が主に2つあります。 Server Actions方式: ReactコンポーネントからServer Functionを呼び出す API方式: route.",
+        "headline": "Next.jsのRoute Handlerを使ってQiita APIキーをクライアントに公開しない構成に変更してみた",
+        "description": "jsのSSR/SSGについて学習するため、以下の教材をもとに、QiitaとmicroCMSの記事を一覧表示するTech Blogを作成しました。 今回は、教材の最後にある発展課題に取り組んだので、私の場合の実装内容についてまとめます。 発展課題.",
         "author": {
             "@type": "Organization",
             "name": "Qiita - 人気の記事"
@@ -48,8 +48,8 @@
                 "url": "https://toy1021.github.io/affiliate2/og-image.svg"
             }
         },
-        "datePublished": "2026-08-22T03:51:50",
-        "dateModified": "2026-08-23T06:41:20.537209",
+        "datePublished": "2026-12-29T14:34:53",
+        "dateModified": "2026-12-30T13:46:36.675743",
         "mainEntityOfPage": {
             "@type": "WebPage",
             "@id": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_1634.html"
@@ -57,7 +57,7 @@
         "image": "https://toy1021.github.io/affiliate2/og-image.svg",
         "url": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_1634.html",
         "articleSection": "テクノロジー",
-        "keywords": ["React"]
+        "keywords": []
     }
     </script>
     
@@ -82,7 +82,7 @@
             {
                 "@type": "ListItem",
                 "position": 3,
-                "name": "備忘録：Next.js App RouterでServer Actions方式とAPI方式をどう使い分けるか。判断基準と選定フローを整理する",
+                "name": "Next.jsのRoute Handlerを使ってQiita APIキーをクライアントに公開しない構成に変更してみた",
                 "item": "https://toy1021.github.io/affiliate2/articles/Qiita - 人気の記事_1634.html"
             }
         ]
@@ -114,24 +114,21 @@
             <ol>
                 <li><a href="../">ホーム</a></li>
                 <li><a href="../#category=テクノロジー">テクノロジー</a></li>
-                <li aria-current="page">備忘録：Next.js App RouterでServer Actions方式とAPI方式をどう使い...</li>
+                <li aria-current="page">Next.jsのRoute Handlerを使ってQiita APIキーをクライアントに公開しない構...</li>
             </ol>
         </nav>
 
         <main id="main-content" role="main">
         <article class="article-detail" itemscope itemtype="https://schema.org/NewsArticle">
             <header class="article-header">
-                <h1>備忘録：Next.js App RouterでServer Actions方式とAPI方式をどう使い分けるか。判断基準と選定フローを整理する</h1>
+                <h1>Next.jsのRoute Handlerを使ってQiita APIキーをクライアントに公開しない構成に変更してみた</h1>
                 <div class="article-meta">
-                    <span class="source">出典: <a href="https://qiita.com/nogataka/items/a6efbc9b2396ef285349?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
+                    <span class="source">出典: <a href="https://qiita.com/ko1_tktn/items/a356d38489c9cd574413?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener">Qiita - 人気の記事</a></span>
                     <span class="category">カテゴリ: テクノロジー</span>
-                    <time datetime="2026-08-22T03:51:50">
-                        公開: 2026-08-22T03:51:50
+                    <time datetime="2026-12-29T14:34:53">
+                        公開: 2026-12-29T14:34:53
                     </time>
                     <span class="reading-time" aria-label="推定読了時間">📖 約1分で読めます</span>
-                </div>
-                <div class="article-tags">
-                    <span class="tag">React</span>
                 </div>
             </header>
 
@@ -139,15 +136,15 @@
                 
                 <div class="article-body">
                     はじめに
-Next.jsのApp Routerでデータ登録や更新を実装するとき、選択肢が主に2つあります。
+Next.jsのSSR/SSGについて学習するため、以下の教材をもとに、QiitaとmicroCMSの記事を一覧表示するTech Blogを作成しました。
 
-Server Actions方式: ReactコンポーネントからServer Functionを呼び出す
+今回は、教材の最後にある発展課題に取り組んだので、私の場合の実装内容についてまとめます。
 
-API方式: route.ts にRoute Han...
+発展課題...
                 </div>
                 
                 <div class="article-actions">
-                    <a href="https://qiita.com/nogataka/items/a6efbc9b2396ef285349?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
+                    <a href="https://qiita.com/ko1_tktn/items/a356d38489c9cd574413?utm_campaign=popular_items&amp;utm_medium=feed&amp;utm_source=popular_items" target="_blank" rel="nofollow noopener" class="read-more-btn">
                         元記事を読む
                     </a>
                 </div>
@@ -156,21 +153,6 @@ API方式: route.ts にRoute Han...
             <aside class="related-products">
                 <h2>🛒 この記事に関連するおすすめ商品</h2>
                 
-                <div class="affiliate-section">
-                    <h3>記事内容に関連する商品</h3>
-                    <div class="affiliate-grid">
-                        <div class="affiliate-item featured">
-                            <a href="https://www.amazon.co.jp/s?k=React&amp;tag=toy1021-22&amp;linkCode=ur2&amp;linkId=amazon_search" target="_blank" rel="nofollow noopener sponsored" aria-label="React - Amazon検索結果をAmazonで購入">
-                                <div class="product-info">
-                                    <div class="product-title">React - Amazon検索結果</div>
-                                    <div class="product-description">AmazonでReactに関連する商品をチェック</div>
-                                    <div class="product-price">価格を確認</div>
-                                    <div class="platform-badge">Amazon</div>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
                 
                 <div class="affiliate-section category-recs">
                     <h3>テクノロジー関連のおすすめ</h3>
@@ -204,16 +186,16 @@ API方式: route.ts にRoute Han...
         <nav class="article-navigation">
             <div class="nav-links">
                 <div class="nav-prev">
-                    <a href="Qiita_-_人気の記事_1754.html">
+                    <a href="気になる記になる_6580.html">
                         <span class="nav-label">前の記事</span>
-                        <span class="nav-title">備忘録：今さらNext.jsの全体像を整理する。App Router・RSC・Server Acti...</span>
+                        <span class="nav-title">PITAKA、アラミド繊維ケース｢Edge Case｣の未年限定デザインモデルを発売——iPhone...</span>
                     </a>
                 </div>
                 
                 <div class="nav-next">
-                    <a href="Qiita_-_人気の記事_1680.html">
+                    <a href="Qiita_-_人気の記事_9497.html">
                         <span class="nav-label">次の記事</span>
-                        <span class="nav-title">備忘録：Next.jsのServer ActionsをRSC・React 19から理解する。SSR・...</span>
+                        <span class="nav-title">LLMの確率論に決定論で挑む：コード品質の守り方</span>
                     </a>
                 </div>
             </div>
@@ -226,38 +208,18 @@ API方式: route.ts にRoute Han...
             <h2>関連記事</h2>
             <div class="related-grid">
                 <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_6074.html">
-                        <h3>SpaceXのロケット激突、月面クレーターの新画像をNASA公開--新鮮な物質も露出</h3>
-                        <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">NASAは8月18日、スペースXの「ファルコン9」ロケット上段が月面に衝突してできたクレーターの画像を公開した。月周回探査機「ルナー・リコネッサンス・オービター（LRO）」が撮影したもので、クレーター...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="CNET_Japan_最新情報総合_8816.html">
-                        <h3>「ドコモの銀行」、ドコモショップで口座開設サポート開始</h3>
-                        <div class="related-meta">
-                            <span class="category">テクノロジー</span>
-                            <span class="source">CNET Japan 最新情報　総合</span>
-                        </div>
-                        <p class="related-summary">NTTドコモ・フィナンシャルグループ（ドコモFG）とドコモSMTBネット銀行は8月21日、銀行サービス「ドコモの銀行」の案内と口座開設サポートをドコモショップで始めた。ネット銀行の口座開設を、店頭で対...</p>
-                    </a>
-                </article>
-                <article class="related-item">
-                    <a href="ASCII_jp__トップ_5951.html">
-                        <h3>【格安スマホまとめ】シャオミがスマホ値上げ、arrows Alpha2は10万円弱、Xperia 10の新モデル登場!?</h3>
+                    <a href="ASCII_jp__トップ_3474.html">
+                        <h3>風が吹いても炎が消えにくいカセットコンロ！ ダッチオーブンも使えるイワタニの「タフまる」が30％オフ</h3>
                         <div class="related-meta">
                             <span class="category">テクノロジー</span>
                             <span class="source">ASCII.jp － トップ</span>
                         </div>
-                        <p class="related-summary">部材高騰にともなうスマホ価格の上昇が続いている。シャオミが一部モデルの9月からの値上げを発表。また、FCNTは人気モデル「arrows Alpha2」の後継機をリリースしたが、10万円弱からと価格自体...</p>
+                        <p class="related-summary">イワタニのアウトドア向けカセットコンロ「タフまる」がAmazonの割引対象。参考価格11,000円から30％オフの7,700円で販売中。炎の長さが短い多孔式バーナーを採用し、風が吹いても炎が消えにくい...</p>
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="ASCII_jp__トップ_6053.html">
-                        <h3>Core Ultra 5+16GBメモリーで24万円台！ 超軽量設計ノートPC「FMV Zero」が直販サイトでお買い得</h3>
+                    <a href="ASCII_jp__トップ_1677.html">
+                        <h3>ファンは要チェック！ ゴジラのシルエットがかっこいいノートPCが、FMV直販で5500円オフ！</h3>
                         <div class="related-meta">
                             <span class="category">テクノロジー</span>
                             <span class="source">ASCII.jp － トップ</span>
@@ -266,12 +228,33 @@ API方式: route.ts にRoute Han...
                     </a>
                 </article>
                 <article class="related-item">
-                    <a href="Yahoo_ニュース・トピックス_-_IT_7207.html">
-                        <h3>スマホ乗っ取られ詐欺SMSのbot化</h3>
+                    <a href="ASCII_jp__トップ_6689.html">
+                        <h3>【42％オフ】WQHDゲーミングディスプレーがほぼ半値！ 180Hz駆動のBenQ製27型液晶がお値打ち</h3>
                         <div class="related-meta">
                             <span class="category">テクノロジー</span>
-                            <span class="source">Yahoo!ニュース・トピックス - IT</span>
+                            <span class="source">ASCII.jp － トップ</span>
                         </div>
+                        <p class="related-summary">jpにて、ベンキュージャパンの27型WQHDゲーミングディスプレー「MOBIUZ EX271Q」が販売中だ。参考価格は6万364円だが、タイムセールにより42％オフの3万4800円で購入できる（12月...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="ASCII_jp__トップ_7384.html">
+                        <h3>破天荒な衣装と態度で冷え込んだ関係を打破！ 百合川サシャが5th DVDリリース</h3>
+                        <div class="related-meta">
+                            <span class="category">テクノロジー</span>
+                            <span class="source">ASCII.jp － トップ</span>
+                        </div>
+                        <p class="related-summary">ロシア人クォーターで美しいスタイルが魅力の百合川サシャ（ゆりかわ・さしゃ）さんが、5th DVD「だって好きなんだもん」の発売記念イベントを12月5日、ソフマップAKIBA アミューズメント館で開催し...</p>
+                    </a>
+                </article>
+                <article class="related-item">
+                    <a href="ASCII_jp__トップ_2724.html">
+                        <h3>【カテゴリ1位】Switch 2をドック不要で出力できる15.6型フルHDモバイルディスプレー、29％オフの9980円！</h3>
+                        <div class="related-meta">
+                            <span class="category">テクノロジー</span>
+                            <span class="source">ASCII.jp － トップ</span>
+                        </div>
+                        <p class="related-summary">6型モバイルディスプレー「EVC-U09」が販売中だ。参考価格は1万3980円だが、執筆時点では29％オフの9980円で購入できる（12月30日時点）。.</p>
                     </a>
                 </article>
             </div>
